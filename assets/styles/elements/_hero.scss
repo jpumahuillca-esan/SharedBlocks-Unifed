@@ -168,6 +168,12 @@
     background-color: var(--ds-color-surface-primary);
   }
 
+  .hero__subtitle {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    line-height: 1.25;
+  }
+
   .hero__title {
     color: var(--ds-color-text-inverse);
     width: 100%;
@@ -178,6 +184,20 @@
     color: rgba(255, 255, 255, 0.85);
     width: 100%;
     max-width: 100%;
+  }
+
+  .hero--align-bottom .hero__slide {
+    align-items: flex-end;
+  }
+
+  .hero--align-bottom .hero__inner {
+    padding-block: 64px;
+  }
+
+  .hero--align-bottom .hero__desc {
+    color: var(--ds-color-text-inverse);
+    font-size: var(--ds-text-body-lg, 18px);
+    line-height: 1.4;
   }
 
   .hero__actions {
@@ -316,6 +336,12 @@
   }
 
   /* Texto: sube unos píxeles mientras aparece, escalonado. */
+  /* Animación del subtítulo opcional con la misma secuencia que el título. */
+  .hero__subtitle {
+    animation: hero-rise 700ms var(--hero-ease) both;
+    animation-delay: var(--hero-text-start);
+  }
+
   .hero__logo,
   .hero__eyebrow,
   .hero__title,
@@ -342,6 +368,7 @@
     .hero__media,
     .hero__logo,
     .hero__eyebrow,
+    .hero__subtitle,
     .hero__title,
     .hero__desc,
     .hero__actions,
@@ -364,6 +391,14 @@
      equipo lo muestra ocupando prácticamente todo el ancho.
      ----------------------------------------------------------------------- */
   @include bp.container-down('lg') {
+    .hero--align-bottom {
+      --hero-min-height: 460px;
+    }
+
+    .hero--align-bottom .hero__inner {
+      padding: 40px var(--hero-padding-x) 80px;
+    }
+
     .hero__content {
       max-width: 100%;
     }
@@ -496,7 +531,21 @@
     }
 
     .hero__eyebrow,
+    .hero__subtitle,
     .hero__title {
+      color: var(--hero-panel-content, var(--ds-color-text-inverse));
+    }
+
+    .hero--align-bottom .hero__slide::before {
+      aspect-ratio: auto;
+      height: 200px;
+    }
+
+    .hero--align-bottom .hero__slide--photo .hero__inner {
+      background-color: var(--hero-panel-bg, var(--ds-color-surface-primary));
+    }
+
+    .hero--align-bottom .hero__desc {
       color: var(--hero-panel-content, var(--ds-color-text-inverse));
     }
 

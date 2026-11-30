@@ -55,27 +55,37 @@ $ps-float-breakpoint: 1280px;
  */
 $ps-block-containers: (
   '.about-career__inner',
+  '.academic-offer__inner',
+  '.admission-section__container',
   '.breadcrumb-block__inner--boxed',
   '.cards-pillars__container',
   '.cards-r3__container',
   '.cards-v2__container',
   '.cards-dpa__container',
   '.card-international__container',
+  '.certification-programs__inner',
+  '.course-about__inner',
+  '.course-catalog__inner',
+  '.course-faculty__inner',
+  '.course-general-info__inner',
+  '.course-related__inner',
   '.ctaband__inner',
   '.ctaband--compact',
+  '.details-band__inner',
   '.ecosystem__inner',
+  '.ecosystem-dpa__inner',
   '.ecosystem-esan__inner',
   '.faq-accordion-block__inner',
   '.graduate-profile-section__container',
   '.hero__inner',
   '.hero__controls',
-  '.key-facts__inner',
   '.international-mapamundi__inner',
   '.international-section-v2__container',
-  '.admission-section__container',
+  '.key-facts__inner',
   '.malla-curricular__inner',
   '.mapamundi__inner',
-  '.subhero__inner'
+  '.subhero__inner',
+  '.why-choose__inner'
 );
 
 /*

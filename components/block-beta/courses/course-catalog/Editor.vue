@@ -1,131 +1,344 @@
 <template>
-  <div class="course-catalog-editor p-1">
-    <!-- Encabezado del bloque -->
-    <div class="border rounded p-3 mb-3 bg-white">
-      <h6 class="small fw-bold text-uppercase text-muted mb-2">
-        <i class="las la-heading text-danger me-1"></i> Encabezado de la Grilla
-      </h6>
+  <div class="course-catalog-editor">
+    <h6 class="fw-bold small text-uppercase mb-2">Encabezado del catálogo</h6>
 
-      <div class="mb-2">
-        <label class="form-label x-small fw-semibold text-muted mb-1">Título principal</label>
-        <input
-          v-model="localData.title"
-          type="text"
-          class="form-control form-control-sm"
-          placeholder="Ej: Catálogo de Programas y Cursos"
-        />
+    <div class="form-check form-switch mb-2">
+      <input
+        id="cc-show-back"
+        v-model="localData.showBackLink"
+        type="checkbox"
+        class="form-check-input"
+      />
+      <label for="cc-show-back" class="form-check-label small fw-semibold">
+        Mostrar botón "Regresar"
+      </label>
+    </div>
+
+    <div v-if="localData.showBackLink" class="ps-2 border-start border-2 mb-3">
+      <EditorText
+        v-model="localData.backLabel"
+        data-edit-target="backLabel"
+        class="mb-2"
+        label="Texto de regreso"
+        :maxlength="rules.backLabel.maxLength"
+        placeholder="Regresar"
+      />
+
+      <EditorUrl
+        v-model="localData.backUrl"
+        v-model:target="localData.backTarget"
+        label="URL de destino al regresar (opcional)"
+        placeholder="/universidad/extended-learning/ o vacío para historial"
+        :sections="availableSections"
+      />
+    </div>
+
+    <EditorText
+      v-model="localData.eyebrow"
+      data-edit-target="eyebrow"
+      class="mb-2"
+      label="Antetítulo (opcional)"
+      :maxlength="rules.eyebrow.maxLength"
+      placeholder="Nuestra oferta académica"
+    />
+
+    <EditorTextarea
+      v-model="localData.title"
+      data-edit-target="title"
+      class="mb-2"
+      label="Título principal"
+      :rows="2"
+      :maxlength="rules.title.maxLength"
+      placeholder="Explora nuestros cursos y talleres"
+    />
+
+    <EditorText
+      v-model="localData.eyebrow"
+      data-edit-target="eyebrow"
+      class="mb-2"
+      label="Antetítulo (opcional)"
+      :maxlength="rules.eyebrow.maxLength"
+      placeholder="Nuestra oferta académica"
+    />
+
+    <EditorTextarea
+      v-model="localData.subtitle"
+      data-edit-target="subtitle"
+      class="mb-2"
+      label="Subtítulo descriptivo (opcional)"
+      :rows="2"
+      :maxlength="rules.subtitle.maxLength"
+      placeholder="Opcional: texto breve bajo la línea de acento"
+    />
+
+    <div class="mb-3">
+      <label class="form-label small fw-bold d-block">Diseño del catálogo</label>
+      <div class="btn-group w-100 mb-2" role="group" aria-label="Diseño del catálogo">
+        <button
+          type="button"
+          class="btn btn-sm"
+          :class="localData.layoutMode === 'sidebar-grid' ? 'btn-secondary' : 'btn-outline-secondary'"
+          @click="setLayoutMode('sidebar-grid')"
+        >
+          Sidebar + filtros
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm"
+          :class="localData.layoutMode === 'top-search-grid' ? 'btn-secondary' : 'btn-outline-secondary'"
+          @click="setLayoutMode('top-search-grid')"
+        >
+          Buscador superior (Talleres)
+        </button>
       </div>
 
-      <div>
-        <label class="form-label x-small fw-semibold text-muted mb-1">Subtítulo descriptivo</label>
-        <textarea
-          v-model="localData.subtitle"
-          rows="2"
-          class="form-control form-control-sm"
-          placeholder="Ej: Filtra por área temática o buscador en tiempo real"
-        ></textarea>
+      <div class="row g-2 mb-2">
+        <div class="col-6">
+          <label class="form-label small fw-semibold mb-1">Columnas (PC)</label>
+          <div class="btn-group w-100" role="group">
+            <button
+              type="button"
+              class="btn btn-sm"
+              :class="localData.columns === 2 ? 'btn-secondary' : 'btn-outline-secondary'"
+              @click="localData.columns = 2"
+            >
+              2 cols
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm"
+              :class="localData.columns === 3 ? 'btn-secondary' : 'btn-outline-secondary'"
+              @click="localData.columns = 3"
+            >
+              3 cols
+            </button>
+          </div>
+        </div>
+        <div class="col-6">
+          <label class="form-label small fw-semibold mb-1">Fondo de sección</label>
+          <select v-model="localData.backgroundToken" class="form-select form-select-sm">
+            <option v-for="bg in CATALOG_BACKGROUND_OPTIONS" :key="bg.value || 'white'" :value="bg.value">
+              {{ bg.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <EditorText
+        v-if="localData.layoutMode === 'top-search-grid' && localData.showSearchFilter"
+        v-model="localData.searchPlaceholder"
+        data-edit-target="searchPlaceholder"
+        label="Placeholder de búsqueda superior"
+        :maxlength="rules.searchPlaceholder.maxLength"
+        placeholder="Buscar curso por nombre"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small fw-bold d-block">Jerarquía semántica (SEO)</label>
+      <div class="btn-group w-100" role="group" aria-label="Nivel de encabezado">
+        <button
+          type="button"
+          class="btn btn-sm"
+          :class="localData.headingLevel === 1 ? 'btn-secondary' : 'btn-outline-secondary'"
+          @click="localData.headingLevel = 1"
+        >
+          H1 (Página índice)
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm"
+          :class="localData.headingLevel === 2 ? 'btn-secondary' : 'btn-outline-secondary'"
+          @click="localData.headingLevel = 2"
+        >
+          H2 (Bloque en sección)
+        </button>
       </div>
     </div>
 
-    <!-- Filtros dinámicos de API pública -->
-    <div class="border rounded p-3 bg-white">
-      <div class="d-flex align-items-center justify-content-between mb-2">
-        <h6 class="small fw-bold text-uppercase text-muted mb-0">
-          <i class="las la-filter text-danger me-1"></i> Origen Dinámico (Cursos / Idiomas)
-        </h6>
-        <span v-if="loadingCategories" class="spinner-border spinner-border-sm text-danger" role="status"></span>
+    <hr />
+
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <h6 class="fw-bold small text-uppercase mb-0">
+        Conexión Fastify (<code>/api/public/courses</code>)
+      </h6>
+      <span v-if="loadingCategories" class="spinner-border spinner-border-sm text-danger" role="status"></span>
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex align-items-center justify-content-between mb-1">
+        <label class="form-label small fw-semibold mb-0">Unidad Académica</label>
+        <button
+          v-if="pageAcademicUnitId && localData.academic_unit_id !== pageAcademicUnitId"
+          type="button"
+          class="btn btn-link btn-sm p-0 text-decoration-none"
+          style="font-size: 11px;"
+          @click="applyPageUnit"
+        >
+          Usar unidad de esta página
+        </button>
       </div>
 
-      <!-- Unidad Académica -->
-      <div class="mb-3">
-        <div class="d-flex align-items-center justify-content-between mb-1">
-          <label class="form-label x-small fw-semibold text-muted mb-0">Unidad Académica</label>
-          <button
-            v-if="pageAcademicUnitId && localData.academic_unit_id !== pageAcademicUnitId"
-            type="button"
-            class="btn btn-xs btn-link p-0 text-decoration-none"
-            style="font-size: 11px;"
-            @click="applyPageUnit"
-          >
-            Usar unidad de la página
-          </button>
-        </div>
+      <select
+        v-model="localData.academic_unit_id"
+        class="form-select form-select-sm mb-2"
+        @change="onUnitSelected"
+      >
+        <option :value="null">Todas las unidades académicas</option>
+        <option v-for="unit in academicUnits" :key="unit.id" :value="unit.id">
+          {{ unit.name }} {{ unit.full_slug ? `(${unit.full_slug})` : unit.slug ? `(/${unit.slug})` : '' }}
+        </option>
+      </select>
 
-        <select
-          v-model="localData.academic_unit_id"
-          class="form-select form-select-sm"
-          @change="onUnitSelected"
+      <EditorText
+        v-model="localData.unit_slug"
+        label="Slug o ruta de unidad (alternativo opcional)"
+        placeholder="universidad/extended-learning"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small fw-semibold d-block mb-1">
+        Tipos de oferta a incluir
+      </label>
+      <div class="d-flex flex-wrap gap-2">
+        <label
+          v-for="opt in COURSE_TYPE_OPTIONS"
+          :key="opt.value"
+          class="cc-type-pill"
+          :class="{ 'is-active': localData.course_types.includes(opt.value) }"
         >
-          <option :value="null">Todas las unidades académicas</option>
-          <option
-            v-for="unit in academicUnits"
-            :key="unit.id"
-            :value="unit.id"
-          >
-            {{ unit.name }} {{ unit.slug ? `(/${unit.slug})` : '' }}
-          </option>
-        </select>
-
-        <div class="mt-2">
-          <label class="form-label x-small fw-semibold text-muted mb-1">
-            Slug de unidad (opcional si se filtra por URL)
-          </label>
           <input
-            v-model="localData.unit_slug"
-            type="text"
-            class="form-control form-control-sm font-monospace"
-            placeholder="ej. idiomas, posgrado"
+            type="checkbox"
+            class="d-none"
+            :checked="localData.course_types.includes(opt.value)"
+            @change="toggleCourseType(opt.value, ($event.target as HTMLInputElement).checked)"
           />
+          {{ opt.label }}
+        </label>
+      </div>
+      <p class="cc-hint mt-1">
+        Sin selección muestra todos los tipos. Marca "Cursos" + "Talleres" para ver ambos juntos.
+      </p>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small fw-semibold mb-1">Categoría / Área preseleccionada (opcional)</label>
+      <select
+        v-if="categories.length > 0"
+        v-model="localData.category_slug"
+        class="form-select form-select-sm mb-2"
+      >
+        <option value="">Todas las áreas de interés</option>
+        <option v-for="cat in categories" :key="cat.slug" :value="cat.slug">
+          {{ cat.name }} ({{ cat.courses_count ?? 0 }})
+        </option>
+      </select>
+
+      <EditorText
+        v-model="localData.category_slug"
+        label="Slug de categoría inicial (opcional)"
+        placeholder="data-analysis-y-estadistica"
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small fw-semibold" for="cc-per-page">
+        Tarjetas por página ({{ localData.perPage }})
+      </label>
+      <input
+        id="cc-per-page"
+        v-model.number="localData.perPage"
+        type="range"
+        class="form-range"
+        :min="rules.minPerPage"
+        :max="rules.maxPerPage"
+        step="1"
+      />
+    </div>
+
+    <hr />
+
+    <h6 class="fw-bold small text-uppercase mb-2">Filtros y textos de tarjeta</h6>
+
+    <div class="d-grid gap-2 mb-3">
+      <div class="form-check form-switch">
+        <input id="cc-f-search" v-model="localData.showSearchFilter" type="checkbox" class="form-check-input" />
+        <label for="cc-f-search" class="form-check-label small">Filtro "Buscar por nombre"</label>
+      </div>
+      <template v-if="localData.layoutMode === 'sidebar-grid'">
+        <div class="form-check form-switch">
+          <input id="cc-f-cat" v-model="localData.showCategoryFilter" type="checkbox" class="form-check-input" />
+          <label for="cc-f-cat" class="form-check-label small">Filtro "Área de interés"</label>
         </div>
-      </div>
+        <div class="form-check form-switch">
+          <input id="cc-f-mod" v-model="localData.showModalityFilter" type="checkbox" class="form-check-input" />
+          <label for="cc-f-mod" class="form-check-label small">Filtro "Modalidad"</label>
+        </div>
+        <div class="form-check form-switch">
+          <input id="cc-f-start" v-model="localData.showStartDateFilter" type="checkbox" class="form-check-input" />
+          <label for="cc-f-start" class="form-check-label small">Filtro "Inicio" (fechas)</label>
+        </div>
+      </template>
+    </div>
 
-      <!-- Tipo de Curso -->
-      <div class="mb-3">
-        <label class="form-label x-small fw-semibold text-muted mb-1">Tipo de Oferta</label>
-        <select
-          v-model="localData.course_type"
-          class="form-select form-select-sm"
-          @change="loadCategories"
-        >
-          <option value="">Todos los tipos</option>
-          <option
-            v-for="opt in COURSE_TYPE_OPTIONS"
-            :key="opt.value"
-            :value="opt.value"
-          >
-            {{ opt.label }}
-          </option>
+    <EditorText
+      v-model="localData.primaryCtaLabel"
+      class="mb-2"
+      label="Botón principal de tarjeta"
+      :maxlength="rules.primaryCtaLabel.maxLength"
+      placeholder="Conoce más"
+    />
+
+    <EditorText
+      v-model="localData.syllabusCtaLabel"
+      class="mb-3"
+      label="Enlace secundario de tarjeta"
+      :maxlength="rules.syllabusCtaLabel.maxLength"
+      placeholder="Ver temario"
+    />
+
+    <hr />
+
+    <div class="form-check form-switch mb-2">
+      <input
+        id="cc-show-alert"
+        v-model="localData.showBottomAlert"
+        type="checkbox"
+        class="form-check-input"
+      />
+      <label for="cc-show-alert" class="form-check-label small fw-bold text-uppercase">
+        Alerta informativa inferior
+      </label>
+    </div>
+
+    <div v-if="localData.showBottomAlert" class="ps-2 border-start border-2 mb-2">
+      <div class="mb-2">
+        <label class="form-label small fw-semibold mb-1">Variante de alerta</label>
+        <select v-model="localData.bottomAlertVariant" class="form-select form-select-sm">
+          <option value="info">Información (Azul)</option>
+          <option value="warning">Advertencia (Ámbar)</option>
+          <option value="success">Éxito (Verde)</option>
+          <option value="error">Crítico (Rojo)</option>
         </select>
       </div>
 
-      <!-- Categoría -->
-      <div>
-        <label class="form-label x-small fw-semibold text-muted mb-1">Categoría / Área</label>
-        <select
-          v-if="categories.length > 0"
-          v-model="localData.category_slug"
-          class="form-select form-select-sm mb-2"
-        >
-          <option value="">Todas las categorías</option>
-          <option
-            v-for="cat in categories"
-            :key="cat.slug"
-            :value="cat.slug"
-          >
-            {{ cat.name }} ({{ cat.courses_count ?? 0 }})
-          </option>
-        </select>
+      <EditorText
+        v-model="localData.bottomAlertTitle"
+        class="mb-2"
+        label="Título de alerta"
+        :maxlength="rules.bottomAlertTitle.maxLength"
+        placeholder="Importante:"
+      />
 
-        <input
-          v-model="localData.category_slug"
-          type="text"
-          class="form-control form-control-sm font-monospace"
-          placeholder="Slug de categoría (opcional, ej. finanzas)"
-        />
-        <small class="text-muted d-block mt-1" style="font-size: 11px;">
-          El bloque consulta los cursos publicados en tiempo real y permite buscar/filtrar en el sitio público.
-        </small>
-      </div>
+      <EditorTextarea
+        v-model="localData.bottomAlertText"
+        data-edit-target="bottomAlertText"
+        label="Mensaje informativo"
+        :rows="3"
+        :maxlength="rules.bottomAlertText.maxLength"
+        placeholder="Los cupos son limitados. La matrícula para cursos presenciales..."
+      />
     </div>
   </div>
 </template>
@@ -134,16 +347,14 @@
 import { onMounted, ref, watch } from 'vue';
 import { PUBLIC_API_URL } from '../../../../config/apiConfig';
 import { useBreadcrumb } from '../../../../composables/useBreadcrumb';
-
-interface CourseCatalogData {
-  title: string;
-  subtitle: string;
-  academic_unit_id: number | null;
-  unit_slug: string;
-  course_type: string;
-  category_slug: string;
-  items: any[];
-}
+import {
+  CATALOG_BACKGROUND_OPTIONS,
+  COURSE_CATALOG_RULES,
+  COURSE_TYPE_OPTIONS,
+  normalizeCourseCatalogData,
+  type CourseCatalogData,
+  type CourseCatalogLayoutMode,
+} from './types';
 
 interface CourseCategoryOption {
   id: number;
@@ -151,14 +362,6 @@ interface CourseCategoryOption {
   slug: string;
   courses_count?: number;
 }
-
-const COURSE_TYPE_OPTIONS = [
-  { value: 'curso', label: 'Cursos' },
-  { value: 'taller', label: 'Talleres' },
-  { value: 'certificacion', label: 'Certificaciones' },
-  { value: 'idioma', label: 'Idiomas' },
-  { value: 'titulacion', label: 'Titulación' },
-];
 
 const props = defineProps<{
   modelValue?: Partial<CourseCatalogData>;
@@ -170,21 +373,11 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: CourseCatalogData): void;
 }>();
 
+const rules = COURSE_CATALOG_RULES;
 const { academicUnits, fetchAcademicUnits } = useBreadcrumb();
 const categories = ref<CourseCategoryOption[]>([]);
 const loadingCategories = ref(false);
-
-const build = (source?: Partial<CourseCatalogData>): CourseCatalogData => ({
-  title: source?.title ?? 'Catálogo de Programas y Cursos',
-  subtitle: source?.subtitle ?? 'Filtra por área temática o buscador en tiempo real',
-  academic_unit_id: source?.academic_unit_id ? Number(source.academic_unit_id) : null,
-  unit_slug: source?.unit_slug ?? '',
-  course_type: source?.course_type ?? '',
-  category_slug: source?.category_slug ?? '',
-  items: Array.isArray(source?.items) ? [...source.items] : [],
-});
-
-const localData = ref<CourseCatalogData>(build(props.modelValue));
+const localData = ref<CourseCatalogData>(normalizeCourseCatalogData(props.modelValue));
 
 const loadCategories = async () => {
   loadingCategories.value = true;
@@ -195,8 +388,8 @@ const loadCategories = async () => {
     } else if (localData.value.unit_slug) {
       params.set('unit_slug', localData.value.unit_slug);
     }
-    if (localData.value.course_type) {
-      params.set('course_type', localData.value.course_type);
+    if (localData.value.course_types.length > 0) {
+      params.set('course_types', localData.value.course_types.join(','));
     }
 
     const qs = params.toString() ? `?${params.toString()}` : '';
@@ -206,15 +399,35 @@ const loadCategories = async () => {
       categories.value = Array.isArray(json?.data) ? json.data : [];
     }
   } catch {
-    // Mantiene ingreso manual de category_slug si la API pública no responde
+    // Mantiene ingreso manual si Fastify local no responde en el momento
   } finally {
     loadingCategories.value = false;
   }
 };
 
+const toggleCourseType = (typeValue: string, checked: boolean) => {
+  const next = new Set(localData.value.course_types);
+  if (checked) next.add(typeValue);
+  else next.delete(typeValue);
+  localData.value.course_types = Array.from(next);
+  localData.value.course_type = localData.value.course_types.join(',');
+  loadCategories();
+};
+
+const setLayoutMode = (mode: CourseCatalogLayoutMode) => {
+  localData.value.layoutMode = mode;
+  if (mode === 'top-search-grid') {
+    localData.value.columns = 3;
+    if (localData.value.perPage === 10) localData.value.perPage = 9;
+  } else if (mode === 'sidebar-grid') {
+    localData.value.columns = 2;
+    if (localData.value.perPage === 9) localData.value.perPage = 10;
+  }
+};
+
 const onUnitSelected = () => {
   const unit = academicUnits.value.find((u) => Number(u.id) === Number(localData.value.academic_unit_id));
-  localData.value.unit_slug = unit?.slug || '';
+  localData.value.unit_slug = unit?.full_slug ? unit.full_slug.replace(/^\/+|\/+$/g, '') : unit?.slug || '';
   loadCategories();
 };
 
@@ -233,21 +446,48 @@ watch(
   () => props.modelValue,
   (newVal) => {
     if (!newVal) return;
-    if (JSON.stringify(newVal) === JSON.stringify(localData.value)) return;
-    localData.value = build(newVal);
+    const normalized = normalizeCourseCatalogData(newVal);
+    if (JSON.stringify(normalized) === JSON.stringify(localData.value)) return;
+    localData.value = normalized;
   },
   { deep: true },
 );
 
 watch(
   localData,
-  (newVal) => emit('update:modelValue', JSON.parse(JSON.stringify(newVal))),
+  (newVal) => {
+    newVal.course_type = newVal.course_types.join(',');
+    emit('update:modelValue', JSON.parse(JSON.stringify(newVal)));
+  },
   { deep: true },
 );
 </script>
 
 <style scoped>
-.x-small {
+.cc-hint {
   font-size: 11px;
+  color: #6c757d;
+  margin: 0;
+}
+
+.cc-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  background-color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.cc-type-pill.is-active {
+  background-color: #e3173e;
+  border-color: #e3173e;
+  color: #ffffff;
 }
 </style>
