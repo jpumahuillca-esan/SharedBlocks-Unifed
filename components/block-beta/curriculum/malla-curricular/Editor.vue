@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="malla-editor">
     <h6 class="fw-bold small text-uppercase mb-2">Encabezado</h6>
 
@@ -91,6 +91,18 @@
               class="mb-2"
             />
 
+            <div class="form-check form-switch mb-2">
+              <input
+                :id="`malla-cycle-full-${year.id}-${cycle.id}`"
+                v-model="cycle.fullWidth"
+                type="checkbox"
+                class="form-check-input"
+              />
+              <label :for="`malla-cycle-full-${year.id}-${cycle.id}`" class="form-check-label small">
+                Ocupar toda la fila
+              </label>
+            </div>
+
             <EditorTextarea
               v-model="cycle.note"
               label="Nota opcional del ciclo"
@@ -99,16 +111,18 @@
               class="mb-2"
             />
 
-            <label class="form-label small fw-semibold mb-1">
-              Cursos (uno por línea):
-            </label>
-            <textarea
-              class="form-control form-control-sm font-monospace"
-              rows="4"
-              :value="coursesToText(cycle.courses)"
-              placeholder="Análisis de Datos I&#10;Comunicación y Literatura I&#10;Filosofía y Ética"
-              @input="updateCycleCourses(cycle, ($event.target as HTMLTextAreaElement).value)"
-            ></textarea>
+            <label class="form-label small fw-semibold mb-1">Cursos</label>
+            <p class="malla-course-editor__hint">Selecciona una parte del texto y pulsa <strong>B</strong> para poner solo esa parte en negrita.</p>
+            <div class="malla-course-editor" :style="{ '--malla-course-editor-min-height': `${courseLineCount(cycle.courses) * 20 + 16}px` }">
+              <QuillEditor
+                :content="coursesToHtml(cycle.courses)"
+                content-type="html"
+                theme="snow"
+                :toolbar="courseToolbar"
+                placeholder="Escribe un curso por línea"
+                @update:content="updateCycleCourses(cycle, $event)"
+              />
+            </div>
           </div>
 
           <button
@@ -156,6 +170,19 @@
 
     <hr class="my-3" />
 
+    <h6 class="fw-bold small text-uppercase mb-2">Enlaces de modalidades</h6>
+
+    <div class="form-check form-switch mb-2">
+      <input id="malla-modalities-toggle" v-model="localData.showModalities" type="checkbox" class="form-check-input" />
+      <label for="malla-modalities-toggle" class="form-check-label small fw-semibold">Mostrar enlaces de modalidades</label>
+    </div>
+
+    <div v-if="localData.showModalities" class="small text-muted mb-3">
+      Se mostrarán los enlaces de modalidades configurados en este bloque.
+    </div>
+
+    <hr class="my-3" />
+
     <h6 class="fw-bold small text-uppercase mb-2">Descarga de Malla</h6>
 
     <div class="form-check form-switch mb-2">
@@ -194,6 +221,8 @@ import CardAccordionItem from '../../events/_shared/CardAccordionItem.vue';
 import EditorText from '../../../editor-beta/EditorText/EditorText.vue';
 import EditorTextarea from '../../../editor-beta/EditorTextarea/EditorTextarea.vue';
 import EditorUrl from '../../../editor-beta/EditorUrl/EditorUrl.vue';
+import { QuillEditor } from '@vueup/vue-quill';
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import {
   buildMallaCurricularData,
   createMallaId,
@@ -202,6 +231,7 @@ import {
   type MallaYear,
   type MallaCourse,
 } from './shared/types';
+import { sanitizeTitleHtml } from '../../../../helpers/sanitizeTitleHtml';
 
 const props = defineProps<{
   modelValue: Partial<MallaCurricularData> | any;
@@ -216,15 +246,32 @@ const toggleYear = (index: number) => {
   openYearIndex.value = openYearIndex.value === index ? null : index;
 };
 
-const coursesToText = (courses: MallaCourse[]): string =>
-  (courses || []).map((c) => c.name).join('\n');
+const courseToolbar = [['bold']];
 
-const updateCycleCourses = (cycle: MallaCycle, text: string) => {
-  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-  cycle.courses = lines.map((name, i) => ({
-    id: cycle.courses[i]?.id || createMallaId('course'),
-    name,
-  }));
+const coursesToHtml = (courses: MallaCourse[]) =>
+  (courses || []).map((course) => `<p>${sanitizeTitleHtml(course.name).html || '<br>'}</p>`).join('');
+
+const courseLineCount = (courses: MallaCourse[]) => Math.max(5, (courses || []).reduce((total, course) => {
+  const text = sanitizeTitleHtml(course.name).text;
+  return total + Math.max(1, Math.ceil(text.length / 28));
+}, 0));
+
+const updateCycleCourses = (cycle: MallaCycle, html: string) => {
+  const parsed = new DOMParser().parseFromString(html || '', 'text/html');
+  const blocks = Array.from(parsed.body.children);
+  const nodes = blocks.length ? blocks : (parsed.body.textContent ? [parsed.body] : []);
+  const nextCourses = nodes
+    .map((node, index) => {
+      const safe = sanitizeTitleHtml(node.innerHTML || node.textContent || '');
+      if (!safe.text) return null;
+      return {
+        ...(cycle.courses[index] || {}),
+        id: cycle.courses[index]?.id || createMallaId('course'),
+        name: safe.html,
+      };
+    })
+    .filter((course): course is MallaCourse => course !== null);
+  cycle.courses = nextCourses;
 };
 
 const addYear = () => {
@@ -255,6 +302,7 @@ const addCycle = (year: MallaYear) => {
   year.cycles.push({
     id: createMallaId('cycle'),
     name: `Ciclo ${year.cycles.length + 1}`,
+    fullWidth: false,
     courses: [],
   });
 };
@@ -290,6 +338,24 @@ watch(
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.malla-course-editor__hint {
+  margin: 0 0 8px;
+  color: #6b7688;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.malla-course-editor :deep(.ql-container),
+.malla-course-editor :deep(.ql-editor) {
+  height: auto !important;
+}
+
+.malla-course-editor :deep(.ql-editor) {
+  min-height: var(--malla-course-editor-min-height, 116px);
+  padding: 8px 10px;
+  overflow-y: hidden;
 }
 </style>
 

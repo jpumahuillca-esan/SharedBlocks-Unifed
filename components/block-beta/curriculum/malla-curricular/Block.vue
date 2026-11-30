@@ -77,16 +77,27 @@
                 v-for="cycle in year.cycles"
                 :key="cycle.id"
                 class="malla-cycle"
+                :class="{ 'malla-cycle--full': cycle.fullWidth }"
               >
                 <h4 class="malla-cycle__title">{{ cycle.name }}</h4>
 
-                <div class="malla-cycle__courses">
-                  <div
-                    v-for="course in cycle.courses"
-                    :key="course.id"
-                    class="malla-course-card"
-                  >
-                    <span class="malla-course-card__name">{{ course.name }}</span>
+                <div class="malla-cycle__courses" :class="{ 'malla-cycle__courses--columns': cycle.fullWidth }">
+                  <template v-if="cycle.fullWidth">
+                    <div
+                      v-for="(courseRow, rowIndex) in fullWidthCourseRows(cycle.courses)"
+                      :key="`${cycle.id}-row-${rowIndex}`"
+                      class="malla-course-row"
+                    >
+                      <div v-for="course in courseRow" :key="course.id" class="malla-course-card">
+                        <span class="malla-course-card__bullet" aria-hidden="true"></span>
+                        <span class="malla-course-card__name" v-html="sanitizeTitleHtml(course.name).html"></span>
+                        <span v-if="course.badge" class="malla-course-card__badge">{{ course.badge }}</span>
+                      </div>
+                    </div>
+                  </template>
+                  <div v-else v-for="course in cycle.courses" :key="course.id" class="malla-course-card">
+                    <span class="malla-course-card__bullet" aria-hidden="true"></span>
+                    <span class="malla-course-card__name" v-html="sanitizeTitleHtml(course.name).html"></span>
                     <span v-if="course.badge" class="malla-course-card__badge">{{ course.badge }}</span>
                   </div>
                 </div>
@@ -112,10 +123,10 @@
 
       <!-- Pie con enlaces a modalidades y descarga de brochure -->
       <footer
-        v-if="dataNormalized.modalities?.length || dataNormalized.showDownload"
+        v-if="(dataNormalized.showModalities && dataNormalized.modalities?.length) || dataNormalized.showDownload"
         class="malla-curricular__footer-actions"
       >
-        <div v-if="dataNormalized.modalities?.length" class="malla-curricular__modalities">
+        <div v-if="dataNormalized.showModalities && dataNormalized.modalities?.length" class="malla-curricular__modalities">
           <a
             v-for="(mod, mIdx) in dataNormalized.modalities"
             :key="mIdx"
@@ -150,6 +161,7 @@ import AtomHeading from '../../../atoms/AtomHeading.vue';
 import AtomText from '../../../atoms/AtomText.vue';
 import AtomIcon from '../../../atoms/AtomIcon.vue';
 import { useEditTarget } from '../../../../core/editFocus';
+import { sanitizeTitleHtml } from '../../../../helpers/sanitizeTitleHtml';
 import {
   buildMallaCurricularData,
   type MallaCurricularData,
@@ -161,6 +173,13 @@ const props = defineProps<{
 
 const edit = useEditTarget();
 const dataNormalized = computed(() => buildMallaCurricularData(props.data));
+const fullWidthCourseRows = (courses: MallaCurricularData['years'][number]['cycles'][number]['courses']) => {
+  const rows = [];
+  for (let index = 0; index < courses.length; index += 2) {
+    rows.push(courses.slice(index, index + 2));
+  }
+  return rows;
+};
 
 // Estado de apertura de años: por defecto abre el año configurado con defaultOpen o el primero
 const openYears = ref<Record<string, boolean>>({

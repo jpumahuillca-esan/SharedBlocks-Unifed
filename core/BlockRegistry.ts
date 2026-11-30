@@ -1428,6 +1428,27 @@ export const BLOCK_REGISTRY: Record<string, any> = {
         },
     },
 
+    CtaBandContact: {
+        label: 'CTA Band de contacto',
+        icon: 'las la-address-card',
+        group: 'CtaBrands',
+        beta: true,
+        isBoxed: false,
+        component: defineAsyncComponent(() => import('../components/block-beta/cta/ctaband-contact/Block.vue')),
+        initialData: {
+            title: 'Habla con la Oficina de Admisión',
+            description: 'Atención presencial en el campus de lunes a viernes, de 10:00 a. m. a 6:45 p. m. Por teléfono y correo, también los sábados, de 9:00 a. m. a 12:45 p. m.',
+            contacts: [
+                { id: 'contact-whatsapp', icon: 'phone', label: 'WhatsApp', url: 'https://wa.me/51942027445' },
+                { id: 'contact-phone', icon: 'phone', label: '+51 942 027 445', url: 'tel:+51942027445' },
+                { id: 'contact-email', icon: 'mail', label: 'admisión@esan.edu.pe', url: 'mailto:admision@esan.edu.pe' },
+            ],
+            buttonLabel: 'Preinscríbete',
+            buttonUrl: '',
+            buttonTarget: '',
+        },
+    },
+
     FaqAccordion: {
         label: 'Preguntas frecuentes (Acordeón)',
         icon: 'las la-question-circle',
@@ -1495,7 +1516,8 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             desc: 'Diez ciclos organizados en cinco años, con un ciclo cero de nivelación en Comunicaciones y Matemática que puedes convalidar por examen.',
             showAlert: true,
             alertText: 'El plan de estudios puede tener cambios y modificaciones.',
-            showDownload: true,
+            showModalities: false,
+            showDownload: false,
             downloadLabel: 'Descargar malla curricular',
             downloadUrl: '#',
             modalities: [
@@ -1530,7 +1552,7 @@ export const BLOCK_REGISTRY: Record<string, any> = {
                                 { id: 'c-1-4', name: 'Filosofía y Ética' },
                                 { id: 'c-1-5', name: 'Pensamiento Crítico' },
                                 { id: 'c-1-6', name: 'Pre Cálculo' },
-                                { id: 'c-1-7', name: 'Taller: Desarrollo de Competencias Personales I' },
+                                { id: 'c-1-7', name: '<strong>Taller: Desarrollo de Competencias Personales I</strong>' },
                             ],
                         },
                         {
@@ -1543,8 +1565,8 @@ export const BLOCK_REGISTRY: Record<string, any> = {
                                 { id: 'c-2-4', name: 'Contabilidad General' },
                                 { id: 'c-2-5', name: 'Estadística y Probabilidades' },
                                 { id: 'c-2-6', name: 'Fundamentos de Marketing' },
-                                { id: 'c-2-7', name: 'Taller: Desarrollo de Competencias Profesionales I' },
-                                { id: 'c-2-8', name: 'Mérito de Complemento Curricular I' },
+                                { id: 'c-2-7', name: '<strong>Taller: Desarrollo de Competencias Profesionales I</strong>' },
+                                { id: 'c-2-8', name: '<strong>Mérito de Complemento Curricular I</strong>' },
                             ],
                         },
                     ],

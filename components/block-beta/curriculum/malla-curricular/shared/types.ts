@@ -13,6 +13,8 @@ export interface MallaCourse {
 export interface MallaCycle {
   id: string;
   name: string;
+  /** Extiende el ciclo a las dos columnas del año. */
+  fullWidth?: boolean;
   note?: string;
   courses: MallaCourse[];
 }
@@ -32,6 +34,7 @@ export interface MallaCurricularData {
   years: MallaYear[];
   showAlert?: boolean;
   alertText?: string;
+  showModalities?: boolean;
   modalities?: Array<{ label: string; url?: string }>;
   showDownload?: boolean;
   downloadLabel?: string;
@@ -51,6 +54,7 @@ export const DEFAULT_MALLA_YEARS: MallaYear[] = [
       {
         id: 'cycle-0',
         name: 'Ciclo 0 (pre-formación)',
+        fullWidth: true,
         note: 'Los cursos de Pre-Formación pueden ser convalidados por examen.',
         courses: [
           { id: 'c-0-1', name: 'Comunicaciones' },
@@ -68,7 +72,7 @@ export const DEFAULT_MALLA_YEARS: MallaYear[] = [
           { id: 'c-1-4', name: 'Filosofía y Ética' },
           { id: 'c-1-5', name: 'Pensamiento Crítico' },
           { id: 'c-1-6', name: 'Pre Cálculo' },
-          { id: 'c-1-7', name: 'Taller: Desarrollo de Competencias Personales I' },
+          { id: 'c-1-7', name: '<strong>Taller: Desarrollo de Competencias Personales I</strong>' },
         ],
       },
       {
@@ -81,8 +85,8 @@ export const DEFAULT_MALLA_YEARS: MallaYear[] = [
           { id: 'c-2-4', name: 'Contabilidad General' },
           { id: 'c-2-5', name: 'Estadística y Probabilidades' },
           { id: 'c-2-6', name: 'Fundamentos de Marketing' },
-          { id: 'c-2-7', name: 'Taller: Desarrollo de Competencias Profesionales I' },
-          { id: 'c-2-8', name: 'Mérito de Complemento Curricular I' },
+          { id: 'c-2-7', name: '<strong>Taller: Desarrollo de Competencias Profesionales I</strong>' },
+          { id: 'c-2-8', name: '<strong>Mérito de Complemento Curricular I</strong>' },
         ],
       },
     ],
@@ -216,11 +220,20 @@ export const buildMallaCurricularData = (source: any): MallaCurricularData => ({
     source?.desc ??
     source?.description ??
     'Diez ciclos organizados en cinco años, con un ciclo cero de nivelación en Comunicaciones y Matemática que puedes convalidar por examen.',
-  years: Array.isArray(source?.years) && source.years.length ? source.years : DEFAULT_MALLA_YEARS,
+  years: (Array.isArray(source?.years) && source.years.length ? source.years : DEFAULT_MALLA_YEARS).map((year: any) => ({
+    ...year,
+    cycles: (Array.isArray(year?.cycles) ? year.cycles : []).map((cycle: any) => ({
+      ...cycle,
+      // Compatibilidad con bloques guardados antes de que existiera el control.
+      fullWidth: cycle?.fullWidth ?? /^ciclo\s*0\b/i.test(String(cycle?.name || '')),
+      courses: Array.isArray(cycle?.courses) ? cycle.courses : [],
+    })),
+  })),
   showAlert: source?.showAlert !== false,
   alertText: source?.alertText || 'El plan de estudios puede tener cambios y modificaciones.',
+  showModalities: source?.showModalities === true,
   modalities: Array.isArray(source?.modalities) && source.modalities.length ? source.modalities : DEFAULT_MODALITIES,
-  showDownload: source?.showDownload !== false,
+  showDownload: source?.showDownload === true,
   downloadLabel: source?.downloadLabel || 'Descargar malla curricular',
   downloadUrl: source?.downloadUrl || '#',
 });

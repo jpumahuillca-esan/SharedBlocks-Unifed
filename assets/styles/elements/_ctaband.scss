@@ -215,6 +215,73 @@
     justify-content: center;
   }
 
+  /* Franja de contacto de la Oficina de Admisión. El fondo llega al borde;
+     el contenido conserva el ancho y los márgenes del sistema. */
+  .ctaband--contact {
+    background-color: var(--ds-color-surface-primary);
+    color: var(--ds-color-text-inverse);
+  }
+
+  .ctaband-contact__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-sm);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ctaband-contact__title {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-lg);
+    font-weight: var(--ds-weight-semibold);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .ctaband-contact__rule {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-inverse);
+    opacity: 1;
+  }
+
+  .ctaband-contact__desc {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-lg);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+  }
+
+  .ctaband-contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--ds-spacing-sm);
+    padding-block: var(--ds-spacing-xs);
+  }
+
+  .ctaband-contact__link.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    color: var(--ds-color-text-inverse);
+    white-space: nowrap;
+  }
+
+  .ctaband-contact__link.btn svg {
+    flex: 0 0 auto;
+  }
+
+  .ctaband-contact__action.btn {
+    align-self: flex-start;
+  }
+
   /* -----------------------------------------------------------------------
      Variante "compact": banner delgado para una columna de contenido.
      Porte literal del kit.

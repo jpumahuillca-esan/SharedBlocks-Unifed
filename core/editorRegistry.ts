@@ -9,6 +9,7 @@ export const EDITOR_REGISTRY: Record<string, any> = {
     CtaBandFullImage: defineAsyncComponent(() => import('../components/block-beta/cta/ctaband-full-image/Editor.vue')),
     CtaBandSolid: defineAsyncComponent(() => import('../components/block-beta/cta/ctaband-solid/Editor.vue')),
     CtaBandCompact: defineAsyncComponent(() => import('../components/block-beta/cta/ctaband-compact/Editor.vue')),
+    CtaBandContact: defineAsyncComponent(() => import('../components/block-beta/cta/ctaband-contact/Editor.vue')),
     StoriesFeatured: defineAsyncComponent(() => import('../components/block-beta/testimonials/stories-featured/Editor.vue')),
     HeroSlider: defineAsyncComponent(() => import('../components/block-beta/hero/hero-slider/Editor.vue')),
     SubHero: defineAsyncComponent(() => import('../components/block-beta/hero/sub-hero/Editor.vue')),

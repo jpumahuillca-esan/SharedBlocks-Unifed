@@ -1,3 +1,5 @@
+@use '../breakpoints' as bp;
+
 /* ============================================================
    ARCIS Design System — ESAN University
    Bloque: MallaCurricular (Malla curricular con ciclos desplegables)
@@ -8,6 +10,7 @@
   .malla-curricular {
     width: 100%;
     margin: 0 auto;
+    padding-bottom: var(--ds-spacing-xl);
     box-sizing: border-box;
 
     &__inner {
@@ -72,8 +75,9 @@
     /* Tarjeta de Año (Acordeón) */
     .malla-year {
       background-color: var(--ds-color-background-default, #ffffff);
-      border: 1px solid var(--ds-color-primary-default, #e31140);
-      border-radius: 8px;
+      border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+      border-top: 4px solid var(--ds-color-esan-corp);
+      border-radius: var(--ds-radius-sm);
       overflow: hidden;
       transition: box-shadow 0.2s ease;
 
@@ -133,7 +137,7 @@
       }
 
       &__body {
-        padding: 0 24px 24px 24px;
+        padding: var(--ds-spacing-sm);
         box-sizing: border-box;
       }
     }
@@ -141,80 +145,87 @@
     /* Grilla de Ciclos dentro de un Año */
     .malla-cycles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-top: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ds-spacing-sm);
     }
 
     .malla-cycle {
-      background-color: var(--ds-color-background-subtle, #f8fafc);
-      border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
-      border-radius: 8px;
-      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ds-space-4);
+      min-width: 0;
+
+      &--full {
+        grid-column: 1 / -1;
+      }
 
       &__title {
         margin: 0;
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--ds-color-text-default, #0f172a);
-        padding-bottom: 8px;
-        border-bottom: 2px solid var(--ds-color-primary-default, #e31140);
+        color: var(--ds-color-text-primary);
+        font-family: var(--ds-font-family-display);
+        font-size: var(--ds-heading-xs);
+        font-weight: var(--ds-weight-semibold);
+        line-height: 1.25;
       }
 
       &__courses {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        &--columns {
+          display: flex;
+          flex-direction: column;
+          border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+        }
       }
 
       &__note {
-        margin: 4px 0 0 0;
-        font-size: 12px;
-        color: var(--ds-color-text-subtle, #64748b);
+        margin: 0;
+        color: var(--ds-color-text-secondary);
+        font-family: var(--ds-font-family-base);
+        font-size: var(--ds-text-body-sm);
+        font-weight: var(--ds-weight-regular);
         font-style: italic;
         line-height: 1.4;
       }
     }
 
+    .malla-course-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--ds-spacing-sm);
+      padding-block: var(--ds-space-2);
+      border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+    }
+
+    .malla-cycle__courses:not(.malla-cycle__courses--columns) .malla-course-card {
+      padding-block: var(--ds-space-2);
+      border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+    }
+
     /* Tarjeta individual de curso */
     .malla-course-card {
-      position: relative;
-      background-color: #ffffff;
-      border: 1px solid var(--ds-color-border-default, #cbd5e1);
-      border-radius: 6px;
-      padding: 10px 14px 10px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: var(--ds-space-2);
+      min-width: 0;
       overflow: hidden;
-      transition: border-color 0.15s ease, transform 0.15s ease;
 
-      /* Filete rojo lateral idéntico al Figma (bullet-block) */
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 4px;
-        background-color: var(--ds-color-primary-default, #e31140);
-      }
-
-      &:hover {
-        border-color: var(--ds-color-primary-default, #e31140);
-        transform: translateX(2px);
+      &__bullet {
+        flex: 0 0 8px;
+        width: 8px;
+        height: 8px;
+        background-color: var(--ds-color-esan-corp);
       }
 
       &__name {
         margin: 0;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--ds-color-text-default, #1e293b);
-        line-height: 1.35;
+        min-width: 0;
+        color: var(--ds-color-text-secondary);
+        font-family: var(--ds-font-family-base);
+        font-size: var(--ds-text-body);
+        font-weight: var(--ds-weight-regular);
+        line-height: 1.4;
       }
 
       &__badge {
@@ -225,6 +236,20 @@
         background-color: #f1f5f9;
         color: #475569;
         white-space: nowrap;
+      }
+    }
+
+    @include bp.container-down('md') {
+      .malla-cycles-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .malla-cycle__courses--columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .malla-course-row {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -259,7 +284,7 @@
     &__footer-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 20px;
       padding-top: 8px;
