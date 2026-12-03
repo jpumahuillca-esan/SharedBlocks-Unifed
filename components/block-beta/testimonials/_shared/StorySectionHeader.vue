@@ -1,8 +1,6 @@
 <template>
   <header v-if="title || subtitle || linkLabel" class="story-section__header">
     <div class="story-section__heading">
-      <span class="story-section__rule" aria-hidden="true"></span>
-
       <!--
         Nivel y tamaño son cosas distintas, igual que en MoleculeEventCard: la
         sección es un h2 dentro de la página, y `size` es obligatorio porque
@@ -18,6 +16,8 @@
       >
         {{ title }}
       </AtomHeading>
+
+      <span v-if="title" class="story-section__rule" aria-hidden="true"></span>
 
       <AtomText v-if="subtitle" size="body" class="story-section__subtitle" v-bind="edit('subtitle')">
         {{ subtitle }}

@@ -22,6 +22,7 @@
           :src="logo"
           :alt="logoAlt || ''"
           class="hero__logo"
+          :style="logoStyle"
           width="240"
           height="63"
           :loading="eager ? 'eager' : 'lazy'"
@@ -72,10 +73,13 @@
           {{ title }}
         </AtomHeading>
 
-        <!-- Opcional, según la maqueta. -->
-        <AtomText v-if="desc" size="body-compact" class="hero__desc" v-bind="edit('.desc')">
-          {{ desc }}
-        </AtomText>
+        <!-- Opcional, según la maqueta (admite saltos de línea, negrita y listas). -->
+        <div
+          v-if="sanitizedDesc"
+          class="hero__desc hero__desc--rich"
+          v-bind="edit('.desc')"
+          v-html="sanitizedDesc"
+        ></div>
 
         <div v-if="primary.label || secondary.label" class="hero__actions">
           <AtomButton v-if="primary.label" variant="primary" :href="primary.url || undefined" :target="primary.target" v-bind="edit('.primary.label')">
@@ -116,6 +120,7 @@
  * No usa AtomEyebrow a propósito: ese átomo impone mayúsculas y un punto
  * decorativo que la maqueta de la portada no lleva.
  */
+import { computed } from 'vue';
 import AtomHeading from '../../../atoms/AtomHeading.vue';
 import AtomText from '../../../atoms/AtomText.vue';
 import AtomButton from '../../../atoms/AtomButton.vue';
@@ -126,16 +131,18 @@ import {
   imageFocusStyle,
   type ImageFocusProfiles,
 } from '../../../../helpers/imageFocus';
+import { sanitizeRichHtml } from '../../../../helpers/sanitizeRichHtml';
 import { useEditTarget } from '../../../../core/editFocus';
 
 /* Marcas para el enfoque de campos del constructor (core/editFocus.ts). */
 const edit = useEditTarget();
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     seoHeadingSource: HeroSeoHeadingSource;
     logo?: string;
     logoAlt?: string;
+    logoHeight?: number;
     eyebrow: string;
     subtitle?: string;
     title: string;
@@ -152,5 +159,10 @@ withDefaults(
     eager?: boolean;
   }>(),
   { eager: false },
+);
+
+const sanitizedDesc = computed(() => sanitizeRichHtml(props.desc));
+const logoStyle = computed(() =>
+  props.logoHeight ? { '--hero-logo-max-h': `${props.logoHeight}px` } : undefined,
 );
 </script>

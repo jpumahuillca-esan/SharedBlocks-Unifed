@@ -1,11 +1,15 @@
 <template>
-  <section class="story-section">
+  <section
+    class="story-section"
+    :class="{ 'story-section--full': backgroundMode === 'full' }"
+    :style="sectionStyle"
+  >
     <!--
       La franja de color es una capa aparte y no el fondo de la sección: en el
       diseño termina DENTRO de la tarjeta, de modo que la mitad inferior de las
       tarjetas queda sobresaliendo sobre el fondo de la página.
     -->
-    <span class="story-section__band" aria-hidden="true"></span>
+    <span v-if="backgroundMode !== 'full'" class="story-section__band" aria-hidden="true"></span>
 
     <div class="story-section__inner">
       <StorySectionHeader
@@ -92,6 +96,15 @@ const rail = ref<HTMLElement | null>(null);
 useDragScroll(rail);
 
 const cardCount = computed(() => normalizeStoryCardCount(props.data?.cardCount));
+const backgroundMode = computed(() => (props.data?.backgroundMode === 'full' ? 'full' : 'band'));
+const sectionStyle = computed(() => {
+  const token = String(props.data?.panelColorToken || '').trim();
+  if (!token) return undefined;
+  return {
+    '--story-section-bg-from': `var(${token})`,
+    '--story-section-full-bg': `var(${token})`,
+  };
+});
 
 const cards = computed<StoryCardItem[]>(() => {
   const raw = Array.isArray(props.data?.cards) ? props.data.cards : [];

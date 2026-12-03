@@ -1,0 +1,237 @@
+@use '../breakpoints' as bp;
+
+.arcis-scope {
+  .international-routes-section {
+    width: 100%;
+    padding-block: var(--ds-spacing-xl);
+    background: var(--ds-color-background-dark);
+    color: var(--ds-color-text-inverse);
+    box-sizing: border-box;
+  }
+
+  .international-routes__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-md);
+    width: min(100%, var(--ds-container-max));
+    margin-inline: auto;
+    padding-inline: var(--ds-container-padding-x);
+    box-sizing: border-box;
+  }
+
+  .international-routes__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-4);
+  }
+
+  .international-routes__eyebrow {
+    margin: 0;
+    color: var(--ds-color-gsb-mba-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-sm);
+    font-weight: var(--ds-weight-semibold);
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .international-routes__title {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-xl);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .international-routes__rule {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--ds-color-gsb-mba-secondary);
+  }
+
+  .international-routes__subtitle {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-lg);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .international-routes__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-6);
+    width: 100%;
+  }
+
+  .international-routes__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-2);
+    width: 100%;
+  }
+
+  .international-routes__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: var(--ds-space-3) var(--ds-space-6);
+    border: 1px solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-color-background-default);
+    color: var(--ds-color-action-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    cursor: pointer;
+    transition:
+      background-color var(--ds-ease-fast),
+      border-color var(--ds-ease-fast),
+      color var(--ds-ease-fast);
+
+    &:hover:not(.is-active) {
+      border-color: var(--ds-color-border-strong);
+      color: var(--ds-color-text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus-inverse);
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      border-color: var(--ds-color-gold-600, #aa7d0c);
+      background: var(--ds-color-gold-600, #aa7d0c);
+      color: var(--ds-color-text-inverse);
+    }
+  }
+
+  .international-routes__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-5);
+    width: 100%;
+    padding: var(--ds-space-6);
+    border: 2px solid var(--ds-color-border-strong);
+    border-radius: var(--ds-radius-sm);
+    box-sizing: border-box;
+  }
+
+  .international-routes__card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-2);
+  }
+
+  .international-routes__card-title {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-sm);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .international-routes__card-desc {
+    margin: 0;
+    color: var(--ds-color-text-inverse);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .international-routes__timeline {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .international-routes__step {
+    --ir-step-bg: #c7ced7;
+
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ds-space-2);
+    min-width: 0;
+
+    &.is-tone-0 { --ir-step-bg: #c7ced7; }
+    &.is-tone-1 { --ir-step-bg: #9ea8b6; }
+    &.is-tone-2 { --ir-step-bg: #8895a5; }
+    &.is-tone-3 { --ir-step-bg: #6b7d90; }
+    &.is-tone-4 { --ir-step-bg: #4e657a; }
+    &.is-highlighted { --ir-step-bg: var(--ds-color-gsb-mba-secondary, #d39c12); }
+  }
+
+  .international-routes__step-arrow {
+    display: block;
+    width: calc(100% + 8px);
+    height: 60px;
+    background: var(--ir-step-bg);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%);
+  }
+
+  .international-routes__step-label {
+    display: block;
+    width: 100%;
+    padding-inline: var(--ds-space-1);
+    color: var(--ds-color-text-disabled);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-compact);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+  }
+
+  @include bp.container-down('sm') {
+    .international-routes__card {
+      padding: var(--ds-space-4);
+    }
+
+    .international-routes__timeline {
+      flex-direction: column;
+      gap: var(--ds-space-2);
+    }
+
+    .international-routes__step {
+      flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--ds-space-3);
+      width: 100%;
+    }
+
+    .international-routes__step-arrow {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 24px;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
+    }
+
+    .international-routes__step-label {
+      padding-inline: 0;
+      text-align: left;
+    }
+  }
+}

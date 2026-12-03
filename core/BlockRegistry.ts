@@ -1,5 +1,12 @@
 import { defineAsyncComponent } from 'vue';
 import { ELEMENTS_REGISTRY } from '../components/pre_elements/ElementsRegistry';
+import { DEFAULT_EXECUTIVE_EDUCATION } from '../components/block-beta/courses/executive-education/shared/types';
+import { DEFAULT_MBA_LISTING } from '../components/block-beta/courses/mba-listing/shared/types';
+import { DEFAULT_PROGRAM_SPECIALTIES } from '../components/block-beta/courses/program-specialties/shared/types';
+import { DEFAULT_INTERNATIONAL_ROUTES } from '../components/block-beta/courses/international-routes/shared/types';
+import { DEFAULT_FACULTY_SHOWCASE } from '../components/block-beta/courses/faculty-showcase/shared/types';
+import { DEFAULT_SALES_ADVISORS } from '../components/block-beta/info/sales-advisors/shared/types';
+import { DEFAULT_NEWSLETTER_SECTION } from '../components/block-beta/formularios/newsletter/shared/types';
 
 export const BLOCK_REGISTRY: Record<string, any> = {
 
@@ -236,6 +243,76 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             footnotes:
                 '*ESAN otorga DESCUENTOS a alumnos, ex alumnos, graduados, participantes grupales y corporativos.\n**Una vez confirmado el inicio del curso por medio de un correo, no se podrá solicitar devoluciones, retiros o traslados.',
         },
+    },
+
+    NewsletterSection: {
+        label: '📩 Suscripción a Newsletter',
+        icon: 'las la-newspaper',
+        group: 'Formularios',
+        beta: true,
+        isBoxed: false,
+        component: defineAsyncComponent(() => import('../components/block-beta/formularios/newsletter/Block.vue')),
+        initialData: DEFAULT_NEWSLETTER_SECTION,
+    },
+
+    SalesAdvisors: {
+        label: '📞 Asesores por Región / Sede',
+        icon: 'las la-headset',
+        group: 'Info',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/info/sales-advisors/Block.vue')),
+        initialData: DEFAULT_SALES_ADVISORS,
+    },
+
+    FacultyShowcase: {
+        label: '👨‍🏫 Plana Docente Destacada',
+        icon: 'las la-chalkboard-teacher',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/faculty-showcase/Block.vue')),
+        initialData: DEFAULT_FACULTY_SHOWCASE,
+    },
+
+    InternationalRoutes: {
+        label: '🗺️ Rutas Internacionales (timeline)',
+        icon: 'las la-route',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/international-routes/Block.vue')),
+        initialData: DEFAULT_INTERNATIONAL_ROUTES,
+    },
+
+    ProgramSpecialties: {
+        label: '🎯 Especialidades del Programa (grilla)',
+        icon: 'las la-th-large',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-specialties/Block.vue')),
+        initialData: DEFAULT_PROGRAM_SPECIALTIES,
+    },
+
+    MbaListing: {
+        label: '🎓 Listado de MBAs (con pestañas)',
+        icon: 'las la-graduation-cap',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/mba-listing/Block.vue')),
+        initialData: DEFAULT_MBA_LISTING,
+    },
+
+    ExecutiveEducation: {
+        label: '💼 Programas de Educación Ejecutiva',
+        icon: 'las la-briefcase',
+        group: 'Programs',
+        beta: true,
+        isBoxed: false,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/executive-education/Block.vue')),
+        initialData: DEFAULT_EXECUTIVE_EDUCATION,
     },
 
     CourseRelated: {
@@ -761,6 +838,8 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             linkLabel: 'Conoce más historias',
             linkUrl: '',
             cardCount: 4,
+            backgroundMode: 'band',
+            panelColorToken: '',
             cards: [
                 {
                     id: 'st-1', name: 'Gabriela Berriel',
@@ -833,8 +912,10 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             eyebrow: 'Internacionalización',
             title: 'ESAN Global Experience',
             subtitle: 'Una plataforma global para cada etapa de tu desarrollo profesional',
+            image: '',
             imageAlt: 'Pasaporte abierto con sellos de universidades y programas internacionales',
             left: {
+                headerColorToken: '--ds-color-esan-corp',
                 tag: 'Pregrado',
                 items: [
                     { id: 'imm-1', icon: 'globe', text: 'Internacionalización desde los primeros ciclos: Global Weeks, Summer & Winter Programs' },

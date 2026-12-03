@@ -49,6 +49,7 @@
         :seo-heading-source="seoHeadingSource"
         :logo="active.logo"
         :logo-alt="active.logoAlt"
+        :logo-height="active.logoHeight"
         :eyebrow="active.eyebrow"
         :subtitle="active.subtitle"
         :title="active.title"
@@ -110,6 +111,7 @@ import {
   normalizeHeroButtons,
   normalizeHeroContentAlign,
   normalizeHeroLogo,
+  normalizeHeroLogoHeight,
   normalizeHeroMode,
   normalizeHeroSeoHeadingSource,
   resolveHeroActions,
@@ -165,6 +167,7 @@ const slides = computed<HeroSlideItem[]>(() => {
     id: slide?.id || `hero-${i}`,
     logo: normalizeHeroLogo(slide?.logo),
     logoAlt: slide?.logoAlt ?? '',
+    logoHeight: normalizeHeroLogoHeight(slide?.logoHeight),
     eyebrow: slide?.eyebrow ?? '',
     subtitle: typeof slide?.subtitle === 'string' ? slide.subtitle : '',
     title: slide?.title ?? '',

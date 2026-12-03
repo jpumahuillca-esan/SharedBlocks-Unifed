@@ -45,7 +45,11 @@
       </header>
 
       <div class="international-mapamundi__stage">
-        <article class="international-mapamundi-card" v-bind="edit('left')">
+        <article
+          class="international-mapamundi-card"
+          :style="cardHeaderStyle"
+          v-bind="edit('left')"
+        >
           <AtomHeading :level="4" size="body" weight="bold" class="international-mapamundi-card__head">
             <img
               class="international-mapamundi-card__logo"
@@ -85,16 +89,19 @@
           </div>
         </article>
 
-        <div class="international-mapamundi__artwork">
+        <div
+          class="international-mapamundi__artwork"
+          v-bind="edit('image')"
+        >
           <img
-            class="international-mapamundi__image"
-            :src="passportUrl"
+            class="international-mapamundi__image image-focus-responsive"
+            :src="artworkImageSrc"
             :alt="data.imageAlt || ''"
+            :style="artworkImageStyle"
             width="678"
             height="520"
             loading="lazy"
             decoding="async"
-            v-bind="edit('imageAlt')"
           />
         </div>
       </div>
@@ -133,11 +140,27 @@ import compassUrl from '../../../../assets/images/mapamundi-compass.png';
 import mapamundiUrl from '../../../../assets/images/mapamundi.webp';
 import passportUrl from '../../../../assets/images/pasaporte.webp';
 import { normalizeLinkTarget } from '../../../../helpers/linkTarget';
+import { imageFocusProfilesStyle } from '../../../../helpers/imageFocus';
 import { useEditTarget } from '../../../../core/editFocus';
+import { resolveBrandContentToken } from '../../../editor-beta/EditorBrandColor/brandColors';
 
 const edit = useEditTarget();
 const props = defineProps<{ data: any }>();
 
+const cardHeaderStyle = computed(() => {
+  const token = props.data?.left?.headerColorToken || '--ds-color-esan-corp';
+  return {
+    '--imm-card-header-bg': `var(${token})`,
+    '--imm-card-header-color': `var(${resolveBrandContentToken(token)})`,
+  };
+});
+
+const artworkImageSrc = computed(() => props.data?.image || passportUrl);
+const artworkImageStyle = computed(() =>
+  props.data?.image
+    ? imageFocusProfilesStyle(props.data?.imageFocusProfiles, props.data?.imageFocusX, props.data?.imageFocusY)
+    : undefined,
+);
 const items = computed(() =>
   (Array.isArray(props.data?.left?.items) ? props.data.left.items : [])
     .map((item: any, index: number) => ({

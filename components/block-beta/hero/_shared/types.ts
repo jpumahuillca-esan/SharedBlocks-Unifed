@@ -28,6 +28,15 @@ export const normalizeHeroLogo = (value: unknown): string => {
     return trimmed;
 };
 
+export const DEFAULT_HERO_LOGO_HEIGHT = 63;
+
+/** Normaliza la altura máxima del logo superior en px (24–200, default 63). */
+export const normalizeHeroLogoHeight = (value: unknown): number => {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num <= 0) return DEFAULT_HERO_LOGO_HEIGHT;
+    return Math.min(200, Math.max(24, Math.round(num)));
+};
+
 /** Un botón del área de acciones de una diapositiva. */
 export interface HeroAction {
     label: string;
@@ -98,6 +107,7 @@ export interface HeroSlideItem {
     /** Logo opcional sobre/antes del antetítulo (240×63px en Desktop/Tablet, 200×48px en Mobile). */
     logo: string;
     logoAlt: string;
+    logoHeight?: number;
     /** Línea corta sobre el título (con filete rojo). */
     eyebrow: string;
     /** Subtítulo opcional encima del título en Bricolage Grotesque regular (sin filete). */

@@ -82,7 +82,7 @@
     width: 364px;
     height: calc(100% - var(--ds-space-1));
     overflow: hidden;
-    background-color: var(--ds-color-surface-primary);
+    background-color: var(--imm-card-header-bg, var(--ds-color-surface-primary));
     border-radius: var(--ds-radius-lg);
     box-shadow: var(--ds-shadow-md);
   }
@@ -98,8 +98,8 @@
     padding: var(--ds-space-5);
     gap: 10px;
     box-sizing: border-box;
-    background-color: var(--ds-color-surface-primary);
-    color: var(--ds-color-text-inverse);
+    background-color: var(--imm-card-header-bg, var(--ds-color-surface-primary));
+    color: var(--imm-card-header-color, var(--ds-color-text-inverse));
   }
 
   .international-mapamundi-card__logo {
@@ -128,8 +128,8 @@
     min-height: 36px;
     padding: var(--ds-space-2) var(--ds-space-6);
     border-radius: 0 var(--ds-radius-sm) 0 var(--ds-radius-sm);
-    background-color: var(--ds-color-surface-primary);
-    color: var(--ds-color-text-inverse);
+    background-color: var(--imm-card-header-bg, var(--ds-color-surface-primary));
+    color: var(--imm-card-header-color, var(--ds-color-text-inverse));
     font-weight: var(--ds-weight-semibold);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -183,7 +183,7 @@
     left: calc(100% - 678px);
     width: 678px;
     height: 520px;
-    transform: translateY(var(--ds-space-2)) rotate(1deg);
+    transform: translateY(var(--ds-space-2));
   }
 
   .international-mapamundi__image {

@@ -134,8 +134,8 @@
     display: block;
     width: auto;
     height: auto;
-    max-width: 240px;
-    max-height: 63px;
+    max-width: 100%;
+    max-height: var(--hero-logo-max-h, 63px);
     object-fit: contain;
     object-position: left center;
   }
@@ -184,6 +184,39 @@
     color: rgba(255, 255, 255, 0.85);
     width: 100%;
     max-width: 100%;
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-compact);
+    line-height: 1.4;
+  }
+
+  .hero__desc--rich {
+    p {
+      margin: 0;
+    }
+
+    p + p,
+    p + ul,
+    p + ol {
+      margin-top: var(--ds-space-1);
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 2px;
+    }
   }
 
   .hero--align-bottom .hero__slide {
@@ -526,8 +559,8 @@
      * en ese caso. Sin él, el panel conserva el blanco de siempre.
      */
     .hero__logo {
-      max-width: 200px;
-      max-height: 48px;
+      max-width: 100%;
+      max-height: calc(var(--hero-logo-max-h, 63px) * 0.76);
     }
 
     .hero__eyebrow,

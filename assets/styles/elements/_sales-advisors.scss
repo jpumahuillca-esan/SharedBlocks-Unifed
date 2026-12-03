@@ -1,0 +1,173 @@
+@use '../breakpoints' as bp;
+
+.arcis-scope {
+  .sales-advisors-section {
+    width: 100%;
+    padding-block: var(--ds-spacing-xl);
+    background: var(--ds-color-background-light);
+    box-sizing: border-box;
+  }
+
+  .sales-advisors__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-10);
+    width: min(100%, var(--ds-container-max));
+    margin-inline: auto;
+    padding-inline: var(--ds-container-padding-x);
+    box-sizing: border-box;
+  }
+
+  .sales-advisors__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-4);
+  }
+
+  .sales-advisors__title {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-xl);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .sales-advisors__rule {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--ds-color-esan-corp);
+  }
+
+  .sales-advisors__subtitle {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-lg);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .sales-advisors__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-sm);
+    width: 100%;
+  }
+
+  .sales-advisors__group-title {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-sm);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+  }
+
+  .sales-advisors__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-spacing-sm);
+    align-items: start;
+    width: 100%;
+  }
+
+  .sales-advisors__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-xs);
+    min-width: 0;
+    padding: var(--ds-spacing-md) var(--ds-spacing-sm);
+    background: var(--ds-color-background-default);
+    border: 0;
+    border-top: 4px solid var(--sa-accent-color, var(--ds-color-gsb-mba-secondary));
+    border-radius: var(--ds-radius-sm);
+    box-shadow: 0 2px 8px 0 rgb(9 8 31 / 0.1);
+    box-sizing: border-box;
+  }
+
+  .sales-advisors__region-title {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-xs);
+    font-weight: var(--ds-weight-bold);
+    line-height: var(--ds-line-height-125);
+  }
+
+  .sales-advisors__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-xs);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sales-advisors__advisor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-3);
+  }
+
+  .sales-advisors__advisor + .sales-advisors__advisor {
+    padding-top: var(--ds-spacing-xs);
+    border-top: 1px solid var(--ds-color-border-subtle);
+  }
+
+  .sales-advisors__advisor-name {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-bold);
+    line-height: 1.4;
+  }
+
+  .sales-advisors__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-2) var(--ds-space-5);
+  }
+
+  .sales-advisors__contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    color: var(--ds-color-action-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--ds-ease-fast);
+
+    &:hover {
+      color: var(--ds-color-action-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ds-color-border-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  @include bp.container-down('sm') {
+    .sales-advisors__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sales-advisors__card {
+      padding: var(--ds-spacing-sm);
+    }
+  }
+}

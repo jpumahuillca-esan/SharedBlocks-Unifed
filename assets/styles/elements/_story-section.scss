@@ -77,6 +77,11 @@
     position: relative;
     isolation: isolate;
     color: var(--ds-color-text-inverse);
+
+    &.story-section--full {
+      --story-card-min: 240px;
+      background-color: var(--story-section-full-bg, var(--ds-color-surface-secondary));
+    }
   }
 
   /*
@@ -161,7 +166,7 @@
     min-width: 0;
   }
 
-  /* Filete corto sobre el título. */
+  /* Filete corto debajo del título. */
   .story-section__rule {
     width: 56px;
     height: 2px;

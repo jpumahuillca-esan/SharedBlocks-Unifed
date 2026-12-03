@@ -43,6 +43,21 @@
 
     <hr />
 
+    <label class="form-label">Estilo de fondo</label>
+    <select v-model="localData.backgroundMode" data-edit-target="backgroundMode" class="form-select form-select-sm mb-2">
+      <option value="band">Franja superior (por defecto)</option>
+      <option value="full">Fondo completo sólido</option>
+    </select>
+
+    <EditorBrandColor
+      v-model="localData.panelColorToken"
+      data-edit-target="panelColorToken"
+      class="mb-2"
+      label="Color de fondo (opcional)"
+    />
+
+    <hr />
+
     <div class="d-flex align-items-center justify-content-between mb-1">
       <h6 class="fw-bold small text-uppercase m-0">Historias</h6>
       <span class="badge bg-secondary">{{ localData.cards.length }}</span>
@@ -139,6 +154,7 @@ import { ref, watch } from 'vue';
  * familia lo necesite, conviene subirlo a block-beta/_shared/.
  */
 import CardAccordionItem from '../../events/_shared/CardAccordionItem.vue';
+import EditorBrandColor from '../../../editor-beta/EditorBrandColor/EditorBrandColor.vue';
 import EditorImage from '../../../editor-beta/EditorImage/EditorImage.vue';
 import EditorText from '../../../editor-beta/EditorText/EditorText.vue';
 import EditorTextarea from '../../../editor-beta/EditorTextarea/EditorTextarea.vue';
@@ -196,6 +212,8 @@ const build = (source: any) => ({
   linkUrl: source?.linkUrl ?? '',
   linkTarget: normalizeLinkTarget(source?.linkTarget),
   cardCount: normalizeStoryCardCount(source?.cardCount),
+  backgroundMode: source?.backgroundMode === 'full' ? 'full' : 'band',
+  panelColorToken: typeof source?.panelColorToken === 'string' ? source.panelColorToken : '',
   cards: Array.isArray(source?.cards) ? source.cards.map(buildCard) : [],
 });
 

@@ -209,6 +209,34 @@
             >
               <i class="las la-magic me-1"></i> Usar logo oficial ESAN DPA
             </button>
+            <div class="mt-2">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <label class="form-label m-0 small">Altura del logo (px)</label>
+                <span class="small text-muted">{{ slide.logoHeight ?? 63 }} px</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  v-model.number="slide.logoHeight"
+                  data-edit-target=".logoHeight"
+                  type="range"
+                  min="24"
+                  max="200"
+                  step="1"
+                  class="form-range flex-grow-1"
+                />
+                <input
+                  v-model.number="slide.logoHeight"
+                  type="number"
+                  min="24"
+                  max="200"
+                  class="form-control form-control-sm"
+                  style="width: 72px"
+                />
+              </div>
+              <p class="hs-hint mt-1">
+                Crece en altura manteniendo su proporción horizontal (por defecto 63 px).
+              </p>
+            </div>
           </template>
           <button
             v-else
@@ -301,11 +329,11 @@
             </button>
           </div>
 
-          <EditorTextarea
+          <HeroRichDescEditor
             v-if="isOpen(slide, 'desc')"
             v-model="slide.desc"
             data-edit-target=".desc"
-            :rows="3"
+            aria-label="Descripción"
           />
           <button
             v-else
@@ -449,6 +477,7 @@ import {
   normalizeHeroButtons,
   normalizeHeroContentAlign,
   normalizeHeroLogo,
+  normalizeHeroLogoHeight,
   normalizeHeroMode,
   normalizeHeroOverlay,
   normalizeHeroPanelColor,
@@ -460,6 +489,7 @@ import {
   type HeroMode,
   type HeroSlideItem,
 } from '../_shared/types';
+import HeroRichDescEditor from '../_shared/HeroRichDescEditor.vue';
 
 const props = defineProps<{
   modelValue: any;
@@ -504,6 +534,7 @@ const buildSlide = (source: any): HeroSlideItem => {
     id: source?.id || newHeroSlideId(),
     logo: normalizeHeroLogo(source?.logo),
     logoAlt: source?.logoAlt ?? '',
+    logoHeight: normalizeHeroLogoHeight(source?.logoHeight),
     eyebrow: source?.eyebrow ?? '',
     subtitle: typeof source?.subtitle === 'string' ? source.subtitle : '',
     title: source?.title ?? '',
@@ -621,6 +652,7 @@ const clearField = (slide: HeroSlideItem, field: OptionalField) => {
   if (field === 'logo') {
     slide.logo = '';
     slide.logoAlt = '';
+    slide.logoHeight = 63;
   } else if (field === 'eyebrow') {
     slide.eyebrow = '';
     // Sin antetítulo no puede ser el H1: pasa al título para no dejar la página sin H1.
