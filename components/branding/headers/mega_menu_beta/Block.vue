@@ -35,8 +35,6 @@
           v-if="roots.length"
           class="mmb__nav"
           aria-label="Menú principal"
-          @pointerenter="cancelClose"
-          @pointerleave="onZonePointerLeave"
         >
           <ul class="mmb__menu">
             <li
@@ -44,12 +42,12 @@
               :key="item.id"
               class="mmb__menu-item"
               v-bind="edit(`menu_tree.${item.index}`)"
-              @pointerenter="onItemPointerEnter($event, item)"
             >
               <!--
-                Con submenú es un control, no un enlace: abre el panel (con ratón
-                basta pasar por encima). El destino de la entrada queda en el
-                título del panel. <a> y no <button>, por decisión de proyecto.
+                Con submenú es un control, no un enlace: abre o cierra el panel
+                únicamente al pulsar (sin apertura por hover). El destino de la
+                entrada queda en el título del panel. <a> y no <button>, por
+                decisión de proyecto.
               -->
               <a
                 v-if="item.children.length"
@@ -119,8 +117,6 @@
         <div
           v-show="activeRoot"
           class="mmb-panels"
-          @pointerenter="cancelClose"
-          @pointerleave="onZonePointerLeave"
         >
           <MegaPanel
             v-for="item in panelRoots"
@@ -193,9 +189,6 @@ import { normalizeMenu, normalizeSecondary, type MenuRoot } from './menu';
  * si cambia uno, tiene que cambiar el otro.
  */
 const COMPACT_BELOW = 1024;
-
-/** Espera antes de cerrar el panel al salir con el ratón: evita que parpadee al rozar el borde. */
-const CLOSE_DELAY = 180;
 
 /*
  * La plantilla tiene dos raíces —la cabecera y el menú lateral, que se fija a la
@@ -279,12 +272,7 @@ const panelRoots = computed(() => roots.value.filter((item) => item.children.len
  */
 const panelId = (item: MenuRoot) => `mmb-panel-${item.id}`;
 
-let closeTimer: ReturnType<typeof setTimeout> | undefined;
-
-const cancelClose = () => clearTimeout(closeTimer);
-
 const closePanel = () => {
-  cancelClose();
   activeId.value = null;
 };
 
@@ -293,7 +281,6 @@ const onDirectLinkClick = () => {
 };
 
 const togglePanel = (id: string) => {
-  cancelClose();
   activeId.value = activeId.value === id ? null : id;
 };
 
@@ -329,23 +316,6 @@ const closePanelAndRestoreFocus = () => {
   nextTick(() => {
     root.value?.querySelector<HTMLElement>(`[aria-controls="mmb-panel-${id}"]`)?.focus();
   });
-};
-
-/*
- * Solo el ratón abre al pasar. En táctil, pointerenter llega junto con el toque
- * y abriría el panel justo antes de que el clic lo volviera a cerrar.
- */
-const onItemPointerEnter = (event: PointerEvent, item: MenuRoot) => {
-  if (event.pointerType !== 'mouse') return;
-  cancelClose();
-  activeId.value = item.children.length ? item.id : null;
-};
-
-/* Cerrar si el cursor sale del área activa (barra de menú + megapanel) hacia logo/lupa/espacio/página. */
-const onZonePointerLeave = (event: PointerEvent) => {
-  if (event.pointerType !== 'mouse' || !activeId.value) return;
-  cancelClose();
-  closeTimer = setTimeout(() => (activeId.value = null), CLOSE_DELAY);
 };
 
 /** Los controles son <a> sin href: Enter y Espacio los activan, como a un botón. */
@@ -539,7 +509,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('arcis:route-changed', onRouteChanged);
   window.removeEventListener('popstate', onRouteChanged);
   observer?.disconnect();
-  cancelClose();
   stopReveal();
   if (drawerOpen.value) document.body.style.overflow = '';
 });
