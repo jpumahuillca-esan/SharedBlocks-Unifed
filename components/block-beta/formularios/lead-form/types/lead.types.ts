@@ -18,6 +18,19 @@ export interface DynamicFormField {
   options?: FormFieldOption[]; // Opciones si es tipo 'select'
 }
 
+export interface EventQrConfirmationExtensionConfig {
+  enabled: boolean;
+  require_document_challenge?: boolean;
+  post_id?: number | null;
+  event_title?: string;
+  event_date_label?: string;
+  event_location?: string;
+}
+
+export interface FormExtensionsConfig {
+  event_qr_confirmation?: EventQrConfirmationExtensionConfig;
+}
+
 export interface FormConfig {
   academic_unit_id?: number | null;
   campaign_id: number | null;
@@ -32,6 +45,7 @@ export interface FormConfig {
   themeColor?: string;
   showFloatingRedirect?: boolean;
   fields: DynamicFormField[];
+  extensions?: FormExtensionsConfig;
   cod_form_old?: number | string;
 }
 
@@ -68,10 +82,22 @@ export interface PublicLeadPayload {
   marketing_metadata?: Record<string, any>;
 }
 
+export interface EventQrPassSummary {
+  uuid: string;
+  verify_url: string;
+  qr_png_url: string;
+  challenge_mode: 'document' | 'pin' | string;
+  access_pin?: string | null;
+  event_title?: string | null;
+  event_date_label?: string | null;
+  event_location?: string | null;
+}
+
 // Respuesta normalizada que entrega el servicio al formulario
 export interface PublicLeadResponse {
   success: boolean;
   lead_id?: number;
   message: string;
   action: LeadAutoresponderDirective;
+  qr_pass?: EventQrPassSummary | null;
 }

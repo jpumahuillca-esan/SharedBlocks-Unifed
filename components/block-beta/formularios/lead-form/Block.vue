@@ -3,6 +3,61 @@
     class="lead-form"
     :data-lead-form-redirect="cfg.showFloatingRedirect ? 'true' : 'false'"
   >
+    <div v-if="issuedQrPass" class="lead-form__qr-pass">
+      <div class="lead-form__qr-header">
+        <AtomHeading :level="3" size="h5" class="lead-form__title">
+          🎟️ ¡Registro Confirmado!
+        </AtomHeading>
+        <AtomText size="body-compact" color="secondary" class="lead-form__subtitle">
+          {{ issuedQrPass.event_title || 'Tu pase QR oficial ESAN ha sido generado.' }}
+        </AtomText>
+        <AtomText v-if="issuedQrPass.event_date_label || issuedQrPass.event_location" size="body-sm" color="secondary">
+          <span v-if="issuedQrPass.event_date_label">📅 {{ issuedQrPass.event_date_label }}</span>
+          <span v-if="issuedQrPass.event_date_label && issuedQrPass.event_location"> · </span>
+          <span v-if="issuedQrPass.event_location">📍 {{ issuedQrPass.event_location }}</span>
+        </AtomText>
+      </div>
+
+      <div class="lead-form__qr-frame">
+        <img
+          :src="issuedQrPass.qr_png_url"
+          alt="Pase QR Oficial ESAN"
+          class="lead-form__qr-img"
+        />
+      </div>
+
+      <div v-if="issuedQrPass.challenge_mode === 'pin' && issuedQrPass.access_pin" class="lead-form__qr-pin">
+        <small>Código personal de validación:</small>
+        <strong>{{ issuedQrPass.access_pin }}</strong>
+      </div>
+      <AtomText v-else size="body-sm" color="secondary" class="lead-form__qr-note">
+        🔐 Por seguridad, al escanear tu QR deberás ingresar tu N.° de Documento registrado.
+      </AtomText>
+
+      <div class="lead-form__qr-actions">
+        <a
+          :href="`${issuedQrPass.qr_png_url}&download=1`"
+          target="_blank"
+          rel="noopener"
+          class="lead-form__qr-btn lead-form__qr-btn--primary"
+        >
+          📥 Descargar Pase QR (PNG)
+        </a>
+        <a
+          :href="issuedQrPass.verify_url"
+          target="_blank"
+          rel="noopener"
+          class="lead-form__qr-btn lead-form__qr-btn--secondary"
+        >
+          🔍 Ver / Validar Pase
+        </a>
+        <button type="button" class="lead-form__qr-reset" @click="resetQrPass">
+          Realizar otro registro
+        </button>
+      </div>
+    </div>
+
+    <div v-else>
     <div class="lead-form__header">
       <AtomHeading :level="3" size="h5" class="lead-form__title" v-bind="edit('mainTitle')">{{ cfg.mainTitle }}</AtomHeading>
       <AtomText v-if="cfg.subTitle" size="body-compact" class="lead-form__subtitle" v-bind="edit('subTitle')">{{ cfg.subTitle }}</AtomText>
@@ -113,6 +168,7 @@
         </div>
       </div>
     </form>
+    </div>
   </div>
 </template>
 
@@ -148,6 +204,8 @@ const {
   resolveMinlength,
   resolveInputmode,
   resolveShownPlaceholder,
+  issuedQrPass,
+  resetQrPass,
   submit,
 } = useDynamicLeadForm(props);
 </script>
@@ -258,5 +316,91 @@ const {
 
 .lead-form__recaptcha {
   margin-bottom: 0;
+}
+
+.lead-form__qr-pass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--ds-space-3, 12px);
+}
+
+.lead-form__qr-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1, 4px);
+}
+
+.lead-form__qr-frame {
+  padding: var(--ds-space-3, 12px);
+  border: 1px solid var(--ds-color-border-subtle, #e2e8f0);
+  border-radius: var(--ds-radius-xs, 6px);
+  background: #ffffff;
+}
+
+.lead-form__qr-img {
+  width: 170px;
+  height: 170px;
+  display: block;
+}
+
+.lead-form__qr-pin {
+  padding: 8px 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lead-form__qr-pin strong {
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  color: #111827;
+}
+
+.lead-form__qr-note {
+  margin: 0;
+}
+
+.lead-form__qr-actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--ds-space-2, 8px);
+}
+
+.lead-form__qr-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-xs, 4px);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  text-align: center;
+}
+
+.lead-form__qr-btn--primary {
+  background-color: var(--ds-color-esan-corp, #e31140);
+  color: #ffffff;
+}
+
+.lead-form__qr-btn--secondary {
+  border: 1px solid var(--ds-color-border-subtle, #cbd5e1);
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+.lead-form__qr-reset {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
 }
 </style>
