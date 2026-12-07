@@ -20,7 +20,7 @@ export interface DynamicFormField {
 
 export interface EventQrConfirmationExtensionConfig {
   enabled: boolean;
-  require_document_challenge?: boolean;
+  pdf_password_mode?: 'document' | 'pin' | 'none';
   post_id?: number | null;
   event_title?: string;
   event_date_label?: string;
@@ -84,9 +84,9 @@ export interface PublicLeadPayload {
 
 export interface EventQrPassSummary {
   uuid: string;
-  verify_url: string;
-  qr_png_url: string;
-  challenge_mode: 'document' | 'pin' | string;
+  registration_code?: string | null;
+  pdf_download_url?: string | null;
+  challenge_mode: 'document' | 'pin' | 'none' | string;
   access_pin?: string | null;
   event_title?: string | null;
   event_date_label?: string | null;

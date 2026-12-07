@@ -9,7 +9,7 @@
           🎟️ ¡Registro Confirmado!
         </AtomHeading>
         <AtomText size="body-compact" color="secondary" class="lead-form__subtitle">
-          {{ issuedQrPass.event_title || 'Tu pase QR oficial ESAN ha sido generado.' }}
+          {{ issuedQrPass.event_title || 'Tu pase oficial en PDF con código QR ha sido generado.' }}
         </AtomText>
         <AtomText v-if="issuedQrPass.event_date_label || issuedQrPass.event_location" size="body-sm" color="secondary">
           <span v-if="issuedQrPass.event_date_label">📅 {{ issuedQrPass.event_date_label }}</span>
@@ -18,38 +18,31 @@
         </AtomText>
       </div>
 
-      <div class="lead-form__qr-frame">
-        <img
-          :src="issuedQrPass.qr_png_url"
-          alt="Pase QR Oficial ESAN"
-          class="lead-form__qr-img"
-        />
+      <div v-if="issuedQrPass.registration_code" class="lead-form__qr-pin">
+        <small>Código de constancia oficial:</small>
+        <strong>{{ issuedQrPass.registration_code }}</strong>
       </div>
 
       <div v-if="issuedQrPass.challenge_mode === 'pin' && issuedQrPass.access_pin" class="lead-form__qr-pin">
-        <small>Código personal de validación:</small>
+        <small>Contraseña para abrir tu PDF:</small>
         <strong>{{ issuedQrPass.access_pin }}</strong>
       </div>
+      <AtomText v-else-if="issuedQrPass.challenge_mode === 'document'" size="body-sm" color="secondary" class="lead-form__qr-note">
+        🔐 El PDF está protegido con tu <strong>N.° de Documento (DNI/CE)</strong> registrado. También enviamos una copia a tu correo.
+      </AtomText>
       <AtomText v-else size="body-sm" color="secondary" class="lead-form__qr-note">
-        🔐 Por seguridad, al escanear tu QR deberás ingresar tu N.° de Documento registrado.
+        📄 Descarga tu constancia oficial en PDF o revísala en tu correo electrónico.
       </AtomText>
 
       <div class="lead-form__qr-actions">
         <a
-          :href="`${issuedQrPass.qr_png_url}&download=1`"
+          v-if="issuedQrPass.pdf_download_url"
+          :href="issuedQrPass.pdf_download_url"
           target="_blank"
           rel="noopener"
           class="lead-form__qr-btn lead-form__qr-btn--primary"
         >
-          📥 Descargar Pase QR (PNG)
-        </a>
-        <a
-          :href="issuedQrPass.verify_url"
-          target="_blank"
-          rel="noopener"
-          class="lead-form__qr-btn lead-form__qr-btn--secondary"
-        >
-          🔍 Ver / Validar Pase
+          📄 Descargar Pase PDF Protegido
         </a>
         <button type="button" class="lead-form__qr-reset" @click="resetQrPass">
           Realizar otro registro
