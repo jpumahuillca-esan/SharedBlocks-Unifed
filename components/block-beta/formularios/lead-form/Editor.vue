@@ -173,20 +173,20 @@ const DEFAULT_FIELDS: DynamicFormField[] = [
 
 const build = (source: any) => ({
   // Guardamos la unidad académica directamente en el contenido del bloque
-  academic_unit_id: props.modelValue?.academic_unit_id ?? authStore.academicUnitId ?? null,
-  campaign_id: props.modelValue?.campaign_id ?? null,
-  external_campaign_id: props.modelValue?.external_campaign_id ?? null,
-  study_program_id: props.modelValue?.study_program_id ? Number(props.modelValue.study_program_id) : null,
-  mainTitle: props.modelValue?.mainTitle || '¡TRANSFORMA TU FUTURO! DA EL PRIMER PASO',
-  subTitle: props.modelValue?.subTitle || 'Déjanos tus datos y un asesor resolverá todas tus consultas.',
-  button_text: props.modelValue?.button_text || 'Enviar Solicitud',
-  condition: props.modelValue?.condition || 'https://www.ue.edu.pe/pregrado/politica-de-privacidad',
-  success_title: props.modelValue?.success_title || '¡Solicitud recibida!',
-  success_message: props.modelValue?.success_message || 'Un asesor se pondrá en contacto muy pronto.',
-  cod_form_old: props.modelValue?.cod_form_old || '',
-  showFloatingRedirect: props.modelValue?.showFloatingRedirect !== false,
-  fields: Array.isArray(props.modelValue?.fields) && props.modelValue.fields.length > 0 
-    ? [...props.modelValue.fields] 
+  academic_unit_id: source?.academic_unit_id ?? authStore.academicUnitId ?? null,
+  campaign_id: source?.campaign_id ? Number(source.campaign_id) : null,
+  external_campaign_id: source?.external_campaign_id ?? null,
+  study_program_id: source?.study_program_id ? Number(source.study_program_id) : null,
+  mainTitle: source?.mainTitle || '¡TRANSFORMA TU FUTURO! DA EL PRIMER PASO',
+  subTitle: source?.subTitle || 'Déjanos tus datos y un asesor resolverá todas tus consultas.',
+  button_text: source?.button_text || 'Enviar Solicitud',
+  condition: source?.condition || 'https://www.ue.edu.pe/pregrado/politica-de-privacidad',
+  success_title: source?.success_title || '¡Solicitud recibida!',
+  success_message: source?.success_message || 'Un asesor se pondrá en contacto muy pronto.',
+  cod_form_old: source?.cod_form_old || '',
+  showFloatingRedirect: source?.showFloatingRedirect !== false,
+  fields: Array.isArray(source?.fields) && source.fields.length > 0
+    ? [...source.fields]
     : [...DEFAULT_FIELDS]
 });
 
@@ -206,6 +206,13 @@ watch(
     const next = build(newVal);
     if (JSON.stringify(next) === JSON.stringify(localForm.value)) return;
     localForm.value = next;
+    if (
+      next.campaign_id &&
+      (!Array.isArray(newVal.fields) || newVal.fields.length === 0) &&
+      campaigns.value.length > 0
+    ) {
+      syncFromSelectedCampaign();
+    }
   },
   { deep: true },
 );
@@ -213,13 +220,74 @@ watch(
 watch(localForm, (val) => emit('update:modelValue', { ...val }), { deep: true });
 
 const selectedCampaign = computed(() => {
-  return campaigns.value.find((c) => c.id === localForm.value.campaign_id) || null;
+  if (!localForm.value.campaign_id) return null;
+  return campaigns.value.find((c) => Number(c.id) === Number(localForm.value.campaign_id)) || null;
 });
 
 const selectedProgram = computed(() => {
   if (!localForm.value.study_program_id) return null;
-  return studyPrograms.value.find((p) => p.id === Number(localForm.value.study_program_id)) || null;
+  return studyPrograms.value.find((p) => Number(p.id) === Number(localForm.value.study_program_id)) || null;
 });
+
+const normalizeCampaignFields = (camp: any): DynamicFormField[] => {
+  let parsedConfig: any = camp?.form_config;
+  if (typeof parsedConfig === 'string') {
+    try { parsedConfig = JSON.parse(parsedConfig); } catch { parsedConfig = { fields: [] }; }
+  }
+
+  if (!Array.isArray(parsedConfig?.fields) || parsedConfig.fields.length === 0) {
+    return [];
+  }
+
+  return parsedConfig.fields.map((f: any) => ({
+    name: f.name,
+    label: f.label || f.name,
+    type: f.type || 'text',
+    placeholder: f.placeholder || '',
+    required: Boolean(f.required),
+    col_span: f.col_span || 6,
+    validation_rule: f.validation_rule || (
+      f.name === 'document_number'
+        ? 'doc_dynamic'
+        : f.name === 'phone'
+          ? 'phone_pe'
+          : (f.name === 'first_name' || f.name === 'last_name')
+            ? 'only_letters'
+            : f.type === 'email'
+              ? 'email'
+              : 'none'
+    ),
+    max_length: f.max_length != null ? Number(f.max_length) : (f.name === 'document_number' ? 8 : f.name === 'phone' ? 9 : null),
+    min_length: f.min_length != null ? Number(f.min_length) : null,
+    options: f.options || []
+  }));
+};
+
+const syncFromSelectedCampaign = () => {
+  const camp = selectedCampaign.value;
+  if (!camp) return;
+
+  if (camp.academic_unit_id && Number(localForm.value.academic_unit_id) !== Number(camp.academic_unit_id)) {
+    localForm.value.academic_unit_id = camp.academic_unit_id;
+  }
+
+  if (camp.external_campaign_id && !localForm.value.external_campaign_id) {
+    localForm.value.external_campaign_id = camp.external_campaign_id;
+  }
+
+  if (camp.study_program_id && !localForm.value.study_program_id) {
+    localForm.value.study_program_id = Number(camp.study_program_id);
+  }
+
+  const normalized = normalizeCampaignFields(camp);
+  if (normalized.length > 0) {
+    if (JSON.stringify(normalized) !== JSON.stringify(localForm.value.fields)) {
+      localForm.value.fields = normalized;
+    }
+  } else if (!localForm.value.fields?.length) {
+    localForm.value.fields = [...DEFAULT_FIELDS];
+  }
+};
 
 const handleCampaignChange = () => {
   const camp = selectedCampaign.value;
@@ -231,48 +299,32 @@ const handleCampaignChange = () => {
     return;
   }
 
-  // 1. Sincroniza el academic_unit_id desde la campaña seleccionada
-  localForm.value.academic_unit_id = camp.academic_unit_id;
-
-  // 2. Si la campaña tiene external_campaign_id y no se configuró uno manual en el bloque, lo sugiere
-  if (camp.external_campaign_id && !localForm.value.external_campaign_id) {
-    localForm.value.external_campaign_id = camp.external_campaign_id;
-  }
-
-  // 2. Sincroniza o sugiere el programa de estudio de la campaña si está disponible
-  if (camp.study_program_id && !localForm.value.study_program_id) {
-    localForm.value.study_program_id = Number(camp.study_program_id);
-  }
-
-  // 3. Sincroniza los campos configurados en la campaña
-  let parsedConfig: any = camp.form_config;
-  if (typeof parsedConfig === 'string') {
-    try { parsedConfig = JSON.parse(parsedConfig); } catch { parsedConfig = { fields: [] }; }
-  }
-
-  if (Array.isArray(parsedConfig?.fields) && parsedConfig.fields.length > 0) {
-    localForm.value.fields = parsedConfig.fields.map((f: any) => ({
-      name: f.name,
-      label: f.label || f.name,
-      type: f.type || 'text',
-      placeholder: f.placeholder || '',
-      required: Boolean(f.required),
-      col_span: f.col_span || 6,
-      validation_rule: f.validation_rule || (f.name === 'document_number' ? 'doc_dynamic' : f.name === 'phone' ? 'phone_pe' : (f.name === 'first_name' || f.name === 'last_name') ? 'only_letters' : f.type === 'email' ? 'email' : 'none'),
-      max_length: f.max_length != null ? Number(f.max_length) : (f.name === 'document_number' ? 8 : f.name === 'phone' ? 9 : null),
-      min_length: f.min_length != null ? Number(f.min_length) : null,
-      options: f.options || []
-    }));
-  } else {
-    localForm.value.fields = [...DEFAULT_FIELDS];
-  }
+  syncFromSelectedCampaign();
 };
 
 const fetchCampaigns = async () => {
   loadingCampaigns.value = true;
   try {
-    const res = await HttpClient.get('marketing/campaigns');
-    campaigns.value = res.data?.data || res.data || [];
+    const res = await HttpClient.get('marketing/campaigns', { params: { per_page: 100 } });
+    const list: any[] = res.data?.data || res.data || [];
+
+    const linkedId = localForm.value.campaign_id ? Number(localForm.value.campaign_id) : null;
+    if (linkedId && !list.some((c) => Number(c.id) === linkedId)) {
+      try {
+        const singleRes = await HttpClient.get(`marketing/campaigns/${linkedId}`);
+        const singleCamp = singleRes.data?.data || singleRes.data;
+        if (singleCamp?.id) {
+          list.unshift(singleCamp);
+        }
+      } catch {
+        // Si no tiene permiso o fue eliminada, se conserva el listado base.
+      }
+    }
+
+    campaigns.value = list;
+    if (linkedId && selectedCampaign.value) {
+      syncFromSelectedCampaign();
+    }
   } catch (e) {
     console.error('Error al listar campañas:', e);
   } finally {
