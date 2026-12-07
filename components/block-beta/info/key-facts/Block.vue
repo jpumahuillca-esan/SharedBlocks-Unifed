@@ -25,6 +25,45 @@
           </AtomHeading>
         </li>
       </ul>
+
+      <div
+        v-if="hasExtra"
+        class="key-facts__extra"
+      >
+        <div v-if="bottomLabel || bottomValue" class="key-facts__extra-copy">
+          <AtomText
+            v-if="bottomLabel"
+            size="body"
+            class="key-facts__label"
+            v-bind="edit('bottomLabel')"
+          >
+            {{ bottomLabel }}
+          </AtomText>
+
+          <AtomHeading
+            v-if="bottomValue"
+            as="p"
+            size="h6"
+            weight="bold"
+            class="key-facts__value"
+            v-bind="edit('bottomValue')"
+          >
+            {{ bottomValue }}
+          </AtomHeading>
+        </div>
+
+        <AtomButton
+          v-if="buttonLabel"
+          variant="secondary"
+          :negative="isOnDark"
+          class="key-facts__cta"
+          v-bind="edit('buttonLabel')"
+          :href="buttonUrl || undefined"
+          :target="buttonTarget"
+        >
+          {{ buttonLabel }}
+        </AtomButton>
+      </div>
     </div>
   </section>
 </template>
@@ -43,8 +82,10 @@
  * fondos claros de la paleta.
  */
 import { computed } from 'vue';
+import AtomButton from '../../../atoms/AtomButton.vue';
 import AtomText from '../../../atoms/AtomText.vue';
 import AtomHeading from '../../../atoms/AtomHeading.vue';
+import { normalizeLinkTarget } from '../../../../helpers/linkTarget';
 import {
   DEFAULT_BRAND_COLOR_TOKEN,
   normalizeBrandColorToken,
@@ -77,6 +118,18 @@ const items = computed(() =>
     }))
     .filter((item: { value: string }) => item.value),
 );
+
+const bottomLabel = computed(() => String(props.data?.bottomLabel ?? '').trim());
+const bottomValue = computed(() => String(props.data?.bottomValue ?? '').trim());
+const buttonLabel = computed(() => String(props.data?.buttonLabel ?? '').trim());
+const buttonUrl = computed(() => String(props.data?.buttonUrl ?? '').trim());
+const buttonTarget = computed(() => normalizeLinkTarget(props.data?.buttonTarget));
+const hasExtra = computed(() => Boolean(bottomLabel.value || bottomValue.value || buttonLabel.value));
+
+const isOnDark = computed(() => {
+  const token = normalizeBrandColorToken(props.data?.colorToken ?? DEFAULT_BRAND_COLOR_TOKEN);
+  return resolveBrandContentToken(token) === '--ds-color-text-inverse';
+});
 
 const colorStyle = computed(() => {
   const token = normalizeBrandColorToken(props.data?.colorToken ?? DEFAULT_BRAND_COLOR_TOKEN);

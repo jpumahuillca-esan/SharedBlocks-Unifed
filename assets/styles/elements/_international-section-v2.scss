@@ -82,9 +82,45 @@
     border-radius: var(--ds-radius-md);
   }
 
+  .international-section-v2__image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    width: 100%;
+    aspect-ratio: 840 / 292;
+    padding: var(--ds-spacing-md);
+    border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: var(--ds-radius-md);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    color: var(--intl-v2-fg, var(--ds-color-text-inverse));
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-sm);
+    font-weight: var(--ds-weight-medium);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
   .international-section-v2__rows {
     display: flex;
     flex-direction: column;
+
+    &--grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0;
+
+      .international-section-v2__row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ds-space-2);
+
+        &:nth-child(odd) {
+          padding-inline-end: var(--ds-spacing-sm);
+        }
+      }
+    }
   }
 
   .international-section-v2__row {
@@ -108,7 +144,14 @@
   .international-section-v2__row-text strong,
   .international-section-v2__description strong { font-weight: var(--ds-weight-bold); }
 
-  .international-section-v2__actions { display: flex; }
+  .international-section-v2__actions {
+    display: flex;
+    justify-content: flex-start;
+
+    &--left { justify-content: flex-start; }
+    &--center { justify-content: center; }
+    &--right { justify-content: flex-end; }
+  }
 
   .international-section-v2__button {
     width: 360px;
@@ -124,5 +167,17 @@
   @include bp.container-down('md') {
     .international-section-v2__row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
     .international-section-v2__button { width: 100%; }
+  }
+
+  @include bp.container-down('sm') {
+    .international-section-v2 { padding-block: var(--ds-spacing-lg); }
+    .international-section-v2__title { font-size: var(--ds-heading-md); }
+    .international-section-v2__rows--grid-2 {
+      grid-template-columns: minmax(0, 1fr);
+
+      .international-section-v2__row:nth-child(odd) {
+        padding-inline-end: 0;
+      }
+    }
   }
 }

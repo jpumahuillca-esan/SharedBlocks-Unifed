@@ -8,8 +8,12 @@ export interface InternationalSectionRow {
   text: string;
 }
 
+export type InternationalButtonAlign = 'left' | 'center' | 'right';
+export type InternationalRowsLayout = 'rows' | 'grid-2';
+
 export interface InternationalSectionData {
   backgroundToken: string;
+  rowsLayout: InternationalRowsLayout;
   eyebrow: string;
   title: string;
   description: string;
@@ -20,9 +24,10 @@ export interface InternationalSectionData {
   buttonText: string;
   buttonLink: string;
   buttonTarget: LinkTarget | '';
+  buttonAlign: InternationalButtonAlign;
 }
 
-export const MAX_INTERNATIONAL_ROWS = 5;
+export const MAX_INTERNATIONAL_ROWS = 8;
 export const DEFAULT_INTERNATIONAL_BACKGROUND = '--ds-color-university';
 
 export const createInternationalRow = (index = 0): InternationalSectionRow => ({
@@ -33,6 +38,7 @@ export const createInternationalRow = (index = 0): InternationalSectionRow => ({
 
 export const DEFAULT_INTERNATIONAL_SECTION: InternationalSectionData = {
   backgroundToken: DEFAULT_INTERNATIONAL_BACKGROUND,
+  rowsLayout: 'rows',
   eyebrow: 'Internacionalización',
   title: 'Estudia un año de tu carrera en otro país',
   description: 'Tenemos <strong>más de 130 convenios internacionales</strong> y tres tipos de programa. Al volver, convalidas los cursos que aprobaste.',
@@ -47,6 +53,7 @@ export const DEFAULT_INTERNATIONAL_SECTION: InternationalSectionData = {
   buttonText: 'Conoce los programas internacionales',
   buttonLink: '',
   buttonTarget: '',
+  buttonAlign: 'left',
 };
 
 export const normalizeInternationalSection = (raw?: Partial<InternationalSectionData> | null): InternationalSectionData => {
@@ -56,6 +63,7 @@ export const normalizeInternationalSection = (raw?: Partial<InternationalSection
     ...DEFAULT_INTERNATIONAL_SECTION,
     ...source,
     backgroundToken: normalizeBrandColorToken(source.backgroundToken || DEFAULT_INTERNATIONAL_BACKGROUND),
+    rowsLayout: source.rowsLayout === 'grid-2' ? 'grid-2' : 'rows',
     eyebrow: typeof source.eyebrow === 'string' ? source.eyebrow : DEFAULT_INTERNATIONAL_SECTION.eyebrow,
     title: typeof source.title === 'string' ? source.title : DEFAULT_INTERNATIONAL_SECTION.title,
     description: typeof source.description === 'string' ? source.description : DEFAULT_INTERNATIONAL_SECTION.description,
@@ -70,5 +78,6 @@ export const normalizeInternationalSection = (raw?: Partial<InternationalSection
     buttonText: typeof source.buttonText === 'string' ? source.buttonText : DEFAULT_INTERNATIONAL_SECTION.buttonText,
     buttonLink: typeof source.buttonLink === 'string' ? source.buttonLink : '',
     buttonTarget: normalizeLinkTarget(source.buttonTarget),
+    buttonAlign: source.buttonAlign === 'center' || source.buttonAlign === 'right' ? source.buttonAlign : 'left',
   };
 };

@@ -53,6 +53,8 @@
         :eyebrow="active.eyebrow"
         :subtitle="active.subtitle"
         :title="active.title"
+        :badge-text="active.badgeText"
+        :badge-color-token="active.badgeColorToken"
         :desc="active.desc"
         :image="active.image"
         :image-alt="active.imageAlt"
@@ -171,6 +173,8 @@ const slides = computed<HeroSlideItem[]>(() => {
     eyebrow: slide?.eyebrow ?? '',
     subtitle: typeof slide?.subtitle === 'string' ? slide.subtitle : '',
     title: slide?.title ?? '',
+    badgeText: typeof slide?.badgeText === 'string' ? slide.badgeText : '',
+    badgeColorToken: typeof slide?.badgeColorToken === 'string' ? slide.badgeColorToken : '',
     desc: slide?.desc ?? '',
     image: slide?.image ?? '',
     imageAlt: slide?.imageAlt ?? '',

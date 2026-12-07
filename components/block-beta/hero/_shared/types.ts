@@ -113,6 +113,9 @@ export interface HeroSlideItem {
     /** Subtítulo opcional encima del título en Bricolage Grotesque regular (sin filete). */
     subtitle?: string;
     title: string;
+    /** Etiqueta opcional debajo del título (ej. ONLINE). */
+    badgeText?: string;
+    badgeColorToken?: string;
     /** Opcional. */
     desc: string;
     image: string;

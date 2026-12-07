@@ -314,6 +314,42 @@
 
         <EditorTextarea v-model="slide.title" data-edit-target=".title" class="mb-2" label="Título" :rows="2" />
 
+        <!-- Etiqueta bajo el título — opcional -->
+        <div class="hs-optional">
+          <div class="hs-optional__head">
+            <label class="form-label m-0">Etiqueta bajo el título</label>
+            <button
+              v-if="isOpen(slide, 'badge')"
+              type="button"
+              class="btn btn-sm btn-link text-danger p-0"
+              @click="clearField(slide, 'badge')"
+            >
+              Quitar
+            </button>
+          </div>
+          <template v-if="isOpen(slide, 'badge')">
+            <EditorText
+              v-model="slide.badgeText"
+              data-edit-target=".badgeText"
+              class="mb-2"
+              placeholder="ONLINE"
+            />
+            <EditorBrandColor
+              v-model="slide.badgeColorToken"
+              data-edit-target=".badgeColorToken"
+              label="Color de la etiqueta"
+            />
+          </template>
+          <button
+            v-else
+            type="button"
+            class="btn btn-sm btn-outline-secondary"
+            @click="openField(slide, 'badge')"
+          >
+            + Agregar etiqueta
+          </button>
+        </div>
+
         <!-- Descripción — opcional -->
         <div class="hs-optional">
           <div class="hs-optional__head">
@@ -538,6 +574,8 @@ const buildSlide = (source: any): HeroSlideItem => {
     eyebrow: source?.eyebrow ?? '',
     subtitle: typeof source?.subtitle === 'string' ? source.subtitle : '',
     title: source?.title ?? '',
+    badgeText: typeof source?.badgeText === 'string' ? source.badgeText : '',
+    badgeColorToken: typeof source?.badgeColorToken === 'string' ? source.badgeColorToken : '',
     desc: source?.desc ?? '',
     image: source?.image ?? '',
     imageAlt: source?.imageAlt ?? '',
@@ -603,7 +641,7 @@ const setMode = (mode: HeroMode) => {
  * para llegar a lo que de verdad se estaba editando. (El botón secundario ya no
  * es un opcional más: se elige con el selector "Botones" de cada diapositiva.)
  */
-type OptionalField = 'logo' | 'eyebrow' | 'subtitle' | 'desc';
+type OptionalField = 'logo' | 'eyebrow' | 'subtitle' | 'badge' | 'desc';
 
 /**
  * Campos desplegados, por diapositiva y campo.
@@ -623,6 +661,7 @@ const hasContent = (slide: HeroSlideItem, field: OptionalField) => {
   if (field === 'logo') return Boolean(slide.logo);
   if (field === 'eyebrow') return Boolean(slide.eyebrow);
   if (field === 'subtitle') return Boolean(slide.subtitle);
+  if (field === 'badge') return Boolean(slide.badgeText);
   return Boolean(slide.desc);
 };
 
@@ -661,6 +700,9 @@ const clearField = (slide: HeroSlideItem, field: OptionalField) => {
     }
   } else if (field === 'subtitle') {
     slide.subtitle = '';
+  } else if (field === 'badge') {
+    slide.badgeText = '';
+    slide.badgeColorToken = '';
   } else {
     slide.desc = '';
   }

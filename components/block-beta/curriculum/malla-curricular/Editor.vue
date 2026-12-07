@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="malla-editor">
     <h6 class="fw-bold small text-uppercase mb-2">Encabezado</h6>
 
@@ -212,6 +212,16 @@
         class="mb-2"
       />
     </template>
+
+    <hr class="my-3" />
+
+    <EditorTextarea
+      v-model="localData.footnote"
+      label="Nota al pie (opcional)"
+      placeholder="La estructura curricular puede actualizarse con aprobación del Consejo Universitario..."
+      :rows="3"
+      data-edit-target="footnote"
+    />
   </div>
 </template>
 

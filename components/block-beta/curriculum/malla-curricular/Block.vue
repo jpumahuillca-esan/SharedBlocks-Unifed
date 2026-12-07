@@ -111,6 +111,14 @@
         </article>
       </div>
 
+      <p
+        v-if="dataNormalized.footnote"
+        class="malla-curricular__footnote"
+        v-bind="edit('footnote')"
+      >
+        {{ dataNormalized.footnote }}
+      </p>
+
       <!-- Alerta informativa / disclaimer -->
       <div v-if="dataNormalized.showAlert" class="malla-curricular__alert">
         <span class="malla-curricular__alert-icon" aria-hidden="true">

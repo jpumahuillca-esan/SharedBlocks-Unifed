@@ -25,7 +25,10 @@
             loading="lazy"
             decoding="async"
           />
-          <span v-else class="cta-banner__placeholder" aria-hidden="true"></span>
+          <div v-else class="cta-banner__placeholder">
+            <AtomIcon name="image" :size="36" aria-hidden="true" />
+            <span>Lienzo para imagen</span>
+          </div>
         </div>
       </div>
     </div>
@@ -34,6 +37,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import AtomIcon from '../../../atoms/AtomIcon.vue';
 import CtaBannerContent from './shared/CtaBannerContent.vue';
 import { normalizeCtaBannerData } from './shared/types';
 import { resolveBrandContentToken } from '../../../editor-beta/EditorBrandColor/brandColors';

@@ -180,6 +180,21 @@
     max-width: 100%;
   }
 
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: var(--ds-space-2) var(--ds-space-4);
+    border-radius: var(--ds-radius-full);
+    background-color: var(--hero-badge-bg, var(--ds-color-gsb-mba-secondary));
+    color: var(--hero-badge-color, var(--ds-color-text-primary));
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-compact);
+    font-weight: var(--ds-weight-semibold);
+    line-height: 1.4;
+  }
+
   .hero__desc {
     color: rgba(255, 255, 255, 0.85);
     width: 100%;

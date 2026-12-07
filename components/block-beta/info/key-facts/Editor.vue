@@ -59,6 +59,45 @@
       class="mb-2"
       label="Color de la franja"
     />
+
+    <hr />
+
+    <h6 class="fw-bold small text-uppercase mb-1">Información adicional y botón (opcional)</h6>
+    <p class="kf-hint">Si se dejan vacíos, no se muestran en la franja.</p>
+
+    <EditorText
+      v-model="localData.bottomLabel"
+      data-edit-target="bottomLabel"
+      class="mb-2"
+      label="Rótulo inferior"
+      placeholder="Conferencia informativa:"
+    />
+
+    <EditorTextarea
+      v-model="localData.bottomValue"
+      data-edit-target="bottomValue"
+      class="mb-2"
+      label="Descripción inferior"
+      :rows="2"
+      placeholder="09 de septiembre, 2026 - 7:00 p.m. - Plataforma virtual"
+    />
+
+    <EditorText
+      v-model="localData.buttonLabel"
+      data-edit-target="buttonLabel"
+      class="mb-2"
+      label="Texto del botón"
+      placeholder="Regístrate a la conferencia"
+    />
+
+    <EditorUrl
+      v-model="localData.buttonUrl"
+      v-model:target="localData.buttonTarget"
+      :sections="availableSections"
+      data-edit-target="buttonUrl"
+      label="Destino del botón"
+      placeholder="/ruta o https://"
+    />
   </div>
 </template>
 
@@ -79,8 +118,10 @@ import { ref, watch } from 'vue';
 import CardAccordionItem from '../../events/_shared/CardAccordionItem.vue';
 import EditorText from '../../../editor-beta/EditorText/EditorText.vue';
 import EditorTextarea from '../../../editor-beta/EditorTextarea/EditorTextarea.vue';
+import EditorUrl from '../../../editor-beta/EditorUrl/EditorUrl.vue';
 import EditorBrandColor from '../../../editor-beta/EditorBrandColor/EditorBrandColor.vue';
 import { normalizeBrandColorToken } from '../../../editor-beta/EditorBrandColor/brandColors';
+import { normalizeLinkTarget } from '../../../../helpers/linkTarget';
 import { KEY_FACTS_MAX_ITEMS } from './types';
 
 const props = defineProps<{
@@ -101,6 +142,11 @@ const buildItem = (source: any) => ({
 const build = (source: any) => ({
   items: (Array.isArray(source?.items) ? source.items : []).slice(0, KEY_FACTS_MAX_ITEMS).map(buildItem),
   colorToken: normalizeBrandColorToken(source?.colorToken),
+  bottomLabel: typeof source?.bottomLabel === 'string' ? source.bottomLabel : '',
+  bottomValue: typeof source?.bottomValue === 'string' ? source.bottomValue : '',
+  buttonLabel: typeof source?.buttonLabel === 'string' ? source.buttonLabel : '',
+  buttonUrl: typeof source?.buttonUrl === 'string' ? source.buttonUrl : '',
+  buttonTarget: normalizeLinkTarget(source?.buttonTarget),
 });
 
 const localData = ref(build(props.modelValue));

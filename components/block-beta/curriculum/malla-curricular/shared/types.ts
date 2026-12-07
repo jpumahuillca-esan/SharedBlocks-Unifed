@@ -39,6 +39,7 @@ export interface MallaCurricularData {
   showDownload?: boolean;
   downloadLabel?: string;
   downloadUrl?: string;
+  footnote?: string;
 }
 
 export const createMallaId = (prefix = 'malla'): string =>
@@ -236,5 +237,6 @@ export const buildMallaCurricularData = (source: any): MallaCurricularData => ({
   showDownload: source?.showDownload === true,
   downloadLabel: source?.downloadLabel || 'Descargar malla curricular',
   downloadUrl: source?.downloadUrl || '#',
+  footnote: typeof source?.footnote === 'string' ? source.footnote : '',
 });
 

@@ -94,7 +94,7 @@
               >
                 <AtomIcon name="image" :size="24" aria-hidden="true" />
                 <AtomText size="body-sm" weight="medium" color="secondary">
-                  Aquí va la imagen
+                  Lienzo para imagen
                 </AtomText>
               </div>
             </div>

@@ -7,6 +7,11 @@ import { DEFAULT_INTERNATIONAL_ROUTES } from '../components/block-beta/courses/i
 import { DEFAULT_FACULTY_SHOWCASE } from '../components/block-beta/courses/faculty-showcase/shared/types';
 import { DEFAULT_SALES_ADVISORS } from '../components/block-beta/info/sales-advisors/shared/types';
 import { DEFAULT_NEWSLETTER_SECTION } from '../components/block-beta/formularios/newsletter/shared/types';
+import { DEFAULT_PROGRAM_OVERVIEW } from '../components/block-beta/courses/program-overview/shared/types';
+import { DEFAULT_EDITORIAL_SECTION } from '../components/block-beta/info/editorial-section/shared/types';
+import { DEFAULT_EMPLOYABILITY_SECTION } from '../components/block-beta/info/employability-section/shared/types';
+import { DEFAULT_INSTITUTIONS_GRID } from '../components/block-beta/info/institutions-grid/shared/types';
+import { DEFAULT_STACKED_IMAGES_SECTION } from '../components/block-beta/info/stacked-images/shared/types';
 
 export const BLOCK_REGISTRY: Record<string, any> = {
 
@@ -243,6 +248,56 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             footnotes:
                 '*ESAN otorga DESCUENTOS a alumnos, ex alumnos, graduados, participantes grupales y corporativos.\n**Una vez confirmado el inicio del curso por medio de un correo, no se podrá solicitar devoluciones, retiros o traslados.',
         },
+    },
+
+    ProgramOverview: {
+        label: '📊 Sobre el Programa (tabla, mosaico y logos)',
+        icon: 'las la-list-alt',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-overview/Block.vue')),
+        initialData: DEFAULT_PROGRAM_OVERVIEW,
+    },
+
+    InfoEditorialSection: {
+        label: '📝 Texto Editorial (Título y Párrafo)',
+        icon: 'las la-align-left',
+        group: 'Info',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/info/editorial-section/Block.vue')),
+        initialData: DEFAULT_EDITORIAL_SECTION,
+    },
+
+    EmployabilitySection: {
+        label: '🤝 Empleabilidad / Alianzas (2 columnas)',
+        icon: 'las la-handshake',
+        group: 'Info',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/info/employability-section/Block.vue')),
+        initialData: DEFAULT_EMPLOYABILITY_SECTION,
+    },
+
+    InstitutionsGrid: {
+        label: '🏛️ Instituciones / Convenios (2 columnas)',
+        icon: 'las la-university',
+        group: 'Info',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/info/institutions-grid/Block.vue')),
+        initialData: DEFAULT_INSTITUTIONS_GRID,
+    },
+
+    StackedImagesSection: {
+        label: '🗺️ Imágenes Apiladas / Infografías',
+        icon: 'las la-images',
+        group: 'Info',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/info/stacked-images/Block.vue')),
+        initialData: DEFAULT_STACKED_IMAGES_SECTION,
     },
 
     NewsletterSection: {

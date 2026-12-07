@@ -1,0 +1,166 @@
+@use '../breakpoints' as bp;
+
+.arcis-scope {
+  .institutions-grid {
+    width: 100%;
+    padding-block: var(--ds-spacing-xl);
+    background: var(--ds-color-background-default);
+    border-bottom: 1px solid var(--ds-color-border-subtle, #ccd3dc);
+    box-sizing: border-box;
+  }
+
+  .institutions-grid__container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-spacing-md);
+    width: min(100%, var(--ds-container-max));
+    margin-inline: auto;
+    padding-inline: var(--ds-container-padding-x);
+    box-sizing: border-box;
+  }
+
+  .institutions-grid__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-4);
+    width: 100%;
+  }
+
+  .institutions-grid__eyebrow {
+    color: var(--ds-color-esan-corp, #e3173e);
+  }
+
+  .institutions-grid__title {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-xl);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .institutions-grid__rule {
+    display: block;
+    flex-shrink: 0;
+    width: 40px;
+    height: 2px;
+    min-height: 2px;
+    background: var(--ds-color-esan-corp, #e3173e);
+    transform: translateZ(0);
+  }
+
+  .institutions-grid__description {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+  }
+
+  .institutions-grid__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-space-5);
+    align-items: start;
+    width: 100%;
+  }
+
+  .institutions-grid__card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-spacing-xs);
+    min-width: 0;
+  }
+
+  .institutions-grid__media {
+    flex: 0 0 192px;
+    width: 192px;
+    height: 102px;
+    border-radius: var(--ds-radius-sm);
+    overflow: hidden;
+    background: var(--ds-color-background-light);
+  }
+
+  .institutions-grid__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .institutions-grid__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-1);
+    width: 100%;
+    height: 100%;
+    padding: var(--ds-space-2);
+    border: 1px dashed var(--ds-color-border-default);
+    border-radius: var(--ds-radius-sm);
+    color: var(--ds-color-text-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-sm);
+    font-weight: var(--ds-weight-medium);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .institutions-grid__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-2);
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .institutions-grid__name {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-xs);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    overflow-wrap: break-word;
+  }
+
+  .institutions-grid__country {
+    margin: 0;
+    color: var(--ds-color-text-primary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body);
+    font-weight: var(--ds-weight-regular);
+    line-height: 1.4;
+  }
+
+  @include bp.container-down('sm') {
+    .institutions-grid {
+      padding-block: var(--ds-spacing-lg);
+    }
+
+    .institutions-grid__container {
+      gap: var(--ds-space-4);
+    }
+
+    .institutions-grid__title {
+      font-size: var(--ds-heading-md);
+    }
+
+    .institutions-grid__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ds-space-4);
+    }
+
+    .institutions-grid__media {
+      flex: 0 0 140px;
+      width: 140px;
+      height: 80px;
+    }
+  }
+}

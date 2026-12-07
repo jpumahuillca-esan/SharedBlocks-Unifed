@@ -84,6 +84,20 @@
     line-height: 1.25;
   }
 
+  .key-facts__extra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ds-space-4);
+    margin-top: var(--ds-spacing-md);
+  }
+
+  .key-facts__extra-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-2);
+  }
+
   /* -----------------------------------------------------------------------
      Teléfono y tableta estrecha — por debajo de 768px.
 

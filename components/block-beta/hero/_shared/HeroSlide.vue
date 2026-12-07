@@ -73,6 +73,15 @@
           {{ title }}
         </AtomHeading>
 
+        <span
+          v-if="badgeText"
+          class="hero__badge"
+          :style="badgeStyle"
+          v-bind="edit('.badgeText')"
+        >
+          {{ badgeText }}
+        </span>
+
         <!-- Opcional, según la maqueta (admite saltos de línea, negrita y listas). -->
         <div
           v-if="sanitizedDesc"
@@ -132,6 +141,7 @@ import {
   type ImageFocusProfiles,
 } from '../../../../helpers/imageFocus';
 import { sanitizeRichHtml } from '../../../../helpers/sanitizeRichHtml';
+import { resolveBrandContentToken } from '../../../editor-beta/EditorBrandColor/brandColors';
 import { useEditTarget } from '../../../../core/editFocus';
 
 /* Marcas para el enfoque de campos del constructor (core/editFocus.ts). */
@@ -146,6 +156,8 @@ const props = withDefaults(
     eyebrow: string;
     subtitle?: string;
     title: string;
+    badgeText?: string;
+    badgeColorToken?: string;
     desc: string;
     image: string;
     imageAlt: string;
@@ -165,4 +177,11 @@ const sanitizedDesc = computed(() => sanitizeRichHtml(props.desc));
 const logoStyle = computed(() =>
   props.logoHeight ? { '--hero-logo-max-h': `${props.logoHeight}px` } : undefined,
 );
+const badgeStyle = computed(() => {
+  const token = String(props.badgeColorToken || '').trim() || '--ds-color-gsb-mba-secondary';
+  return {
+    '--hero-badge-bg': `var(${token})`,
+    '--hero-badge-color': `var(${resolveBrandContentToken(token)})`,
+  };
+});
 </script>
