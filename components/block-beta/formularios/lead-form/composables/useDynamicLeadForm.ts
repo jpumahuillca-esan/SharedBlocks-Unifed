@@ -1,6 +1,6 @@
 import { ref, reactive, computed, watch } from 'vue';
 import { PublicLeadService } from '../services/public-lead.service';
-import type { DynamicFormField, PublicLeadPayload } from '../types/lead.types';
+import type { DynamicFormField, EventQrPassSummary, PublicLeadPayload } from '../types/lead.types';
 
 export interface DynamicLeadFormProps {
   data?: Record<string, any>;
@@ -42,6 +42,10 @@ export function useDynamicLeadForm(props: DynamicLeadFormProps) {
   const isSubmitting = ref(false);
   const aceptaCondiciones = ref(false);
   const aceptaPublicidad = ref(false);
+  const issuedQrPass = ref<EventQrPassSummary | null>(null);
+  const resetQrPass = () => {
+    issuedQrPass.value = null;
+  };
 
   // Normalización defensiva de props (soporta canvas del builder :data y consumo directo :config)
   const cfg = computed(() => {
@@ -445,11 +449,6 @@ export function useDynamicLeadForm(props: DynamicLeadFormProps) {
       );
 
       // Ejecución de respuesta post-conversión
-      if (res.action.type === 'redirect' && res.action.redirect_url) {
-        window.location.href = res.action.redirect_url;
-        return;
-      }
-
       if (res.action.type === 'download' && res.action.download_url) {
         const a = document.createElement('a');
         a.href = res.action.download_url;
@@ -458,6 +457,16 @@ export function useDynamicLeadForm(props: DynamicLeadFormProps) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+      }
+
+      if (res.qr_pass?.uuid) {
+        issuedQrPass.value = res.qr_pass;
+        return;
+      }
+
+      if (res.action.type === 'redirect' && res.action.redirect_url) {
+        window.location.href = res.action.redirect_url;
+        return;
       }
 
       await notify('success', res.action.title || cfg.value.success_title, res.action.message || res.message);
@@ -482,6 +491,8 @@ export function useDynamicLeadForm(props: DynamicLeadFormProps) {
     resolveInputmode,
     resolvePlaceholder,
     resolveShownPlaceholder,
+    issuedQrPass,
+    resetQrPass,
     submit,
   };
 }

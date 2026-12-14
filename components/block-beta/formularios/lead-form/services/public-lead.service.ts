@@ -76,6 +76,7 @@ export class PublicLeadService {
         redirect_url: json.redirect_url || null,
         download_url: json.download_url || null,
       },
+      qr_pass: json.qr_pass || null,
     };
   }
 }
