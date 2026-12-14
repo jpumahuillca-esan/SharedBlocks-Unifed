@@ -31,7 +31,13 @@
         />
 
         <h1 v-if="seoHeadingSource === 'eyebrow-title'" class="hero__combined-heading">
-          <AtomText v-if="eyebrow" as="span" size="body-compact" class="hero__eyebrow" v-bind="edit('.eyebrow')">
+          <AtomText
+            v-if="eyebrow"
+            as="span"
+            size="body-compact"
+            :class="['hero__eyebrow', { 'hero__eyebrow--no-rule': !showEyebrowRule }]"
+            v-bind="edit('.eyebrow')"
+          >
             {{ eyebrow }}
           </AtomText>
           <AtomHeading v-if="title" as="span" size="h1" weight="bold" class="hero__title" v-bind="edit('.title')">
@@ -43,7 +49,7 @@
           v-if="eyebrow && seoHeadingSource !== 'eyebrow-title'"
           :as="seoHeadingSource === 'eyebrow' ? 'h1' : 'p'"
           size="body-compact"
-          class="hero__eyebrow"
+          :class="['hero__eyebrow', { 'hero__eyebrow--no-rule': !showEyebrowRule }]"
           v-bind="edit('.eyebrow')"
         >
           {{ eyebrow }}
@@ -154,6 +160,7 @@ const props = withDefaults(
     logoAlt?: string;
     logoHeight?: number;
     eyebrow: string;
+    showEyebrowRule?: boolean;
     subtitle?: string;
     title: string;
     badgeText?: string;
@@ -170,7 +177,7 @@ const props = withDefaults(
     /** La primera se carga de inmediato: está a la vista al abrir la página. */
     eager?: boolean;
   }>(),
-  { eager: false },
+  { eager: false, showEyebrowRule: true },
 );
 
 const sanitizedDesc = computed(() => sanitizeRichHtml(props.desc));

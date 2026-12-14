@@ -51,6 +51,7 @@
         :logo-alt="active.logoAlt"
         :logo-height="active.logoHeight"
         :eyebrow="active.eyebrow"
+        :show-eyebrow-rule="active.showEyebrowRule"
         :subtitle="active.subtitle"
         :title="active.title"
         :badge-text="active.badgeText"
@@ -171,6 +172,7 @@ const slides = computed<HeroSlideItem[]>(() => {
     logoAlt: slide?.logoAlt ?? '',
     logoHeight: normalizeHeroLogoHeight(slide?.logoHeight),
     eyebrow: slide?.eyebrow ?? '',
+    showEyebrowRule: slide?.showEyebrowRule !== false,
     subtitle: typeof slide?.subtitle === 'string' ? slide.subtitle : '',
     title: slide?.title ?? '',
     badgeText: typeof slide?.badgeText === 'string' ? slide.badgeText : '',

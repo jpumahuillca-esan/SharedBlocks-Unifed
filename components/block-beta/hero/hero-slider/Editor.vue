@@ -269,6 +269,17 @@
               data-edit-target=".eyebrow"
               placeholder="Admisión 2026 - Examen virtual en plataforma"
             />
+            <div class="form-check form-switch mt-2">
+              <input
+                :id="`hs-eyebrow-rule-${slide.id}`"
+                v-model="slide.showEyebrowRule"
+                type="checkbox"
+                class="form-check-input"
+              />
+              <label :for="`hs-eyebrow-rule-${slide.id}`" class="form-check-label small">
+                Mostrar línea debajo del antetítulo
+              </label>
+            </div>
           </template>
           <button
             v-else
@@ -572,6 +583,7 @@ const buildSlide = (source: any): HeroSlideItem => {
     logoAlt: source?.logoAlt ?? '',
     logoHeight: normalizeHeroLogoHeight(source?.logoHeight),
     eyebrow: source?.eyebrow ?? '',
+    showEyebrowRule: source?.showEyebrowRule !== false,
     subtitle: typeof source?.subtitle === 'string' ? source.subtitle : '',
     title: source?.title ?? '',
     badgeText: typeof source?.badgeText === 'string' ? source.badgeText : '',

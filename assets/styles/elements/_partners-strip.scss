@@ -1,0 +1,94 @@
+@use '../breakpoints' as bp;
+
+.arcis-scope {
+  .partners-strip {
+    width: 100%;
+    padding-block: var(--ds-spacing-xl);
+    background: var(--ds-color-background-default);
+    box-sizing: border-box;
+  }
+
+  .partners-strip__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ds-spacing-md);
+    width: min(100%, var(--ds-container-max));
+    margin-inline: auto;
+    padding-inline: var(--ds-container-padding-x);
+    box-sizing: border-box;
+  }
+
+  .partners-strip__title {
+    margin: 0;
+    max-width: 960px;
+    color: var(--ds-color-text-secondary);
+    font-family: var(--ds-font-family-display);
+    font-size: var(--ds-heading-lg);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-line-height-125);
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+
+  .partners-strip__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    align-items: center;
+    gap: var(--ds-space-6);
+    width: 100%;
+  }
+
+  .partners-strip__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    padding-inline: var(--ds-space-3);
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .partners-strip__img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 80px;
+    object-fit: contain;
+  }
+
+  .partners-strip__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-1);
+    width: 100%;
+    min-height: 72px;
+    padding: var(--ds-space-2);
+    border: 1px dashed var(--ds-color-border-default);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-color-background-light);
+    color: var(--ds-color-text-secondary);
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-text-body-sm);
+    font-weight: var(--ds-weight-medium);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  @include bp.container-down('sm') {
+    .partners-strip {
+      padding-block: var(--ds-spacing-lg);
+    }
+
+    .partners-strip__title {
+      font-size: var(--ds-heading-sm);
+    }
+
+    .partners-strip__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ds-space-4);
+    }
+  }
+}

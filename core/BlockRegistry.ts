@@ -12,6 +12,16 @@ import { DEFAULT_EDITORIAL_SECTION } from '../components/block-beta/info/editori
 import { DEFAULT_EMPLOYABILITY_SECTION } from '../components/block-beta/info/employability-section/shared/types';
 import { DEFAULT_INSTITUTIONS_GRID } from '../components/block-beta/info/institutions-grid/shared/types';
 import { DEFAULT_STACKED_IMAGES_SECTION } from '../components/block-beta/info/stacked-images/shared/types';
+import { DEFAULT_PROGRAM_BANNERS_GRID } from '../components/block-beta/courses/program-banners-grid/shared/types';
+import { DEFAULT_PARTNERS_STRIP } from '../components/block-beta/awards/partners-strip/shared/types';
+import { DEFAULT_PROGRAM_PORTFOLIO } from '../components/block-beta/courses/program-portfolio/shared/types';
+import { DEFAULT_PROGRAM_SPECIALIZED_GRID } from '../components/block-beta/courses/program-specialized-grid/shared/types';
+import { DEFAULT_PARTNER_CARDS_GRID } from '../components/block-beta/awards/partner-cards-grid/shared/types';
+import { DEFAULT_PROGRAM_TARGET_AUDIENCE } from '../components/block-beta/courses/program-target-audience/shared/types';
+import { DEFAULT_PROGRAM_DIPLOMAS } from '../components/block-beta/courses/program-diplomas/shared/types';
+import { DEFAULT_PROGRAM_INVESTMENT } from '../components/block-beta/courses/program-investment/shared/types';
+import { DEFAULT_BENEFITS_MOSAIC } from '../components/block-beta/courses/benefits-mosaic/shared/types';
+import { DEFAULT_FACULTY_HIGHLIGHT_CARD } from '../components/block-beta/courses/faculty-highlight-card/shared/types';
 
 export const BLOCK_REGISTRY: Record<string, any> = {
 
@@ -298,6 +308,106 @@ export const BLOCK_REGISTRY: Record<string, any> = {
         isBoxed: true,
         component: defineAsyncComponent(() => import('../components/block-beta/info/stacked-images/Block.vue')),
         initialData: DEFAULT_STACKED_IMAGES_SECTION,
+    },
+
+    ProgramBannersGrid: {
+        label: '💼 Programas Ejecutivos (tarjetas con foto)',
+        icon: 'las la-briefcase',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-banners-grid/Block.vue')),
+        initialData: DEFAULT_PROGRAM_BANNERS_GRID,
+    },
+
+    ProgramPortfolio: {
+        label: '🗂️ Portafolio de Programas (Sectores y Áreas)',
+        icon: 'las la-th-large',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-portfolio/Block.vue')),
+        initialData: DEFAULT_PROGRAM_PORTFOLIO,
+    },
+
+    ProgramSpecializedGrid: {
+        label: '🎓 Programas Especializados (tarjetas 2 col)',
+        icon: 'las la-graduation-cap',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-specialized-grid/Block.vue')),
+        initialData: DEFAULT_PROGRAM_SPECIALIZED_GRID,
+    },
+
+    PartnersStrip: {
+        label: '🤝 Membresías y Partners (logos)',
+        icon: 'las la-award',
+        group: 'Awards',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/awards/partners-strip/Block.vue')),
+        initialData: DEFAULT_PARTNERS_STRIP,
+    },
+
+    PartnerCardsGrid: {
+        label: '🌍 Partners Internacionales (tarjetas 3 col)',
+        icon: 'las la-globe',
+        group: 'Awards',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/awards/partner-cards-grid/Block.vue')),
+        initialData: DEFAULT_PARTNER_CARDS_GRID,
+    },
+
+    ProgramTargetAudience: {
+        label: '🎯 Dirigido a e Información del programa',
+        icon: 'las la-bullseye',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-target-audience/Block.vue')),
+        initialData: DEFAULT_PROGRAM_TARGET_AUDIENCE,
+    },
+
+    ProgramDiplomas: {
+        label: '📜 Diplomas y Certificaciones',
+        icon: 'las la-certificate',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-diplomas/Block.vue')),
+        initialData: DEFAULT_PROGRAM_DIPLOMAS,
+    },
+
+    ProgramInvestment: {
+        label: '💰 Inversión y Admisión',
+        icon: 'las la-hand-holding-usd',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-investment/Block.vue')),
+        initialData: DEFAULT_PROGRAM_INVESTMENT,
+    },
+
+    BenefitsMosaic: {
+        label: '🧩 Mosaico de Beneficios',
+        icon: 'las la-th-large',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/benefits-mosaic/Block.vue')),
+        initialData: DEFAULT_BENEFITS_MOSAIC,
+    },
+
+    FacultyHighlightCard: {
+        label: '👨‍🏫 Docente Destacado (tarjeta oscura)',
+        icon: 'las la-chalkboard-teacher',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/faculty-highlight-card/Block.vue')),
+        initialData: DEFAULT_FACULTY_HIGHLIGHT_CARD,
     },
 
     NewsletterSection: {
@@ -2064,6 +2174,10 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             showDownload: false,
             downloadLabel: 'Descargar malla curricular',
             downloadUrl: '#',
+            downloadTarget: '_blank',
+            downloadIcon: 'download',
+            downloadAlign: 'left',
+            bulletColorToken: '--ds-color-esan-corp',
             modalities: [
                 { label: 'Presencial', url: '#' },
                 { label: 'Semipresencial', url: '#' },
