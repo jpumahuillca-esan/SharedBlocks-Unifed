@@ -6,7 +6,12 @@
         <div class="d-flex align-items-center gap-2 min-w-0">
           <div class="chat-avatar position-relative flex-shrink-0">
             <div class="avatar-circle">
-              <i class="las la-robot fs-20 text-white"></i>
+              <ArcisMascotSvg
+                variant="esan"
+                :thinking="isTyping"
+                :attentive="isUserComposing"
+                :size="32"
+              />
             </div>
             <span class="online-dot"></span>
           </div>
@@ -61,6 +66,8 @@
           class="chat-input"
           :placeholder="placeholder || 'Escribe tu consulta o pide una página...'"
           :disabled="isTyping"
+          @focus="isInputFocused = true"
+          @blur="isInputFocused = false"
           ref="inputField"
         />
         <button
@@ -80,6 +87,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue';
 import ChatbotMessages from './ChatbotMessages.vue';
+import ArcisMascotSvg from './ArcisMascotSvg.vue';
 import type { ChatMessageItem, ContextQuickButton } from '../../../composables/useChatbot';
 
 const props = defineProps<{
@@ -104,6 +112,8 @@ const emit = defineEmits<{
 }>();
 
 const internalQuery = ref(props.modelValue || '');
+const isInputFocused = ref(false);
+const isUserComposing = computed(() => isInputFocused.value || internalQuery.value.trim().length > 0);
 const inputField = ref<HTMLInputElement | null>(null);
 const messagesView = ref<InstanceType<typeof ChatbotMessages> | null>(null);
 
@@ -247,13 +257,13 @@ const onSuggestionSelected = (suggestionText: string) => {
 .avatar-circle {
   width: 38px;
   height: 38px;
-  background: rgba(255, 255, 255, 0.2);
+  background: #ffffff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
 }
 
 .online-dot {

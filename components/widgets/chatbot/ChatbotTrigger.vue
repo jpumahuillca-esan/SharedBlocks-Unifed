@@ -4,17 +4,18 @@
     type="button"
     class="chatbot-toggle-btn"
     @click="$emit('toggle')"
+    @mouseenter="$emit('prefetch')"
+    @focus="$emit('prefetch')"
     title="Abrir Arcis ESAN"
     aria-label="Abrir Arcis ESAN"
   >
-    <div class="chatbot-icon-inner">
-      <i class="las la-robot fs-28"></i>
-    </div>
-    <span class="online-indicator"></span>
+    <ArcisMascotSvg variant="esan" pose="wave" :show-arms="true" :size="100" :height="64" />
   </button>
 </template>
 
 <script setup lang="ts">
+import ArcisMascotSvg from './ArcisMascotSvg.vue';
+
 withDefaults(
   defineProps<{
     isOpen?: boolean;
@@ -26,55 +27,53 @@ withDefaults(
 
 defineEmits<{
   (e: 'toggle'): void;
+  (e: 'prefetch'): void;
 }>();
 </script>
 
 <style scoped>
 .chatbot-toggle-btn {
-  width: var(--fw-size, 54px);
-  height: var(--fw-size, 54px);
-  border-radius: 50%;
-  background: linear-gradient(135deg, #e31140 0%, #e31140 100%);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  display: flex;
+  width: var(--fw-chatbot-w, 100px);
+  height: var(--fw-chatbot-h, 64px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  position: relative;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(9, 8, 31, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  line-height: 0;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.24));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.chatbot-toggle-btn :deep(.arcis-mascot) {
+  width: 100%;
+  height: 100%;
 }
 
 .chatbot-toggle-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 16px rgba(9, 8, 31, 0.18);
+  filter: drop-shadow(0 8px 18px rgba(227, 17, 64, 0.32));
 }
 
-.chatbot-icon-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.chatbot-toggle-btn:focus-visible {
+  outline: 2px solid #e31140;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
-.fs-28 {
-  font-size: 28px;
+@media (max-width: 991.98px) {
+  .chatbot-toggle-btn {
+    width: var(--fw-chatbot-w, 88px);
+    height: var(--fw-chatbot-h, 56px);
+  }
 }
 
-.online-indicator {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 12px;
-  height: 12px;
-  background-color: #10b981;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-}
-
-@media (max-width: 576px) {
-  .chatbot-toggle-btn .las {
-    font-size: 22px;
+@media (max-width: 640px) {
+  .chatbot-toggle-btn {
+    width: var(--fw-chatbot-w, 75px);
+    height: var(--fw-chatbot-h, 48px);
   }
 }
 </style>

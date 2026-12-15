@@ -38,11 +38,13 @@
       <!-- Botón Gatillo del Chatbot -->
       <ChatbotTrigger
         :is-open="isChatOpen"
-        @toggle="isChatOpen = true"
+        @toggle="openChat"
+        @prefetch="warmChatbot"
       />
 
-      <!-- Ventana de Diálogo Flotante del Chatbot -->
+      <!-- Ventana de Diálogo Flotante del Chatbot (lazy-loaded al abrir/precalentar) -->
       <ChatbotDialog
+        v-if="hasChatInteracted || isChatOpen"
         :is-open="isChatOpen"
         v-model="inputQuery"
         :messages="chatMessages"
@@ -61,13 +63,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick, defineAsyncComponent } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import FloatingWhatsApp from './FloatingWhatsApp.vue';
 import FloatingScrollTop from './FloatingScrollTop.vue';
 import FloatingFormScroll from './FloatingFormScroll.vue';
 import ChatbotTrigger from './chatbot/ChatbotTrigger.vue';
-import ChatbotDialog from './chatbot/ChatbotDialog.vue';
+const ChatbotDialog = defineAsyncComponent(() => import('./chatbot/ChatbotDialog.vue'));
 import {
   useChatbot,
   appendChatbotUtm,
@@ -185,13 +187,22 @@ const stackBottom = computed(() => {
     scrollTop: isScrollTopVisible.value
   };
 
-  const apilados: Record<WidgetSide, number> = { left: 0, right: 0 };
+  const widgetHeightExpr = (key: WidgetKey): string =>
+    key === 'chatbot' ? 'var(--fw-chatbot-h, 64px)' : 'var(--fw-size)';
+
+  const stackHeights: Record<WidgetSide, string[]> = { left: [], right: [] };
   const bottom = {} as Record<WidgetKey, string>;
 
   for (const key of STACK_ORDER) {
     const side = sideOf(key);
-    bottom[key] = `calc(var(--fw-base) + ${apilados[side]} * (var(--fw-size) + var(--fw-gap)))`;
-    if (visible[key]) apilados[side] += 1;
+    const below = stackHeights[side];
+    bottom[key] =
+      below.length === 0
+        ? 'var(--fw-base)'
+        : `calc(var(--fw-base) + ${below.map((h) => `(${h} + var(--fw-gap))`).join(' + ')})`;
+    if (visible[key]) {
+      stackHeights[side].push(widgetHeightExpr(key));
+    }
   }
 
   return bottom;
@@ -468,15 +479,42 @@ const syncMobileScrollLock = () => {
   }
 };
 
-watch(isChatOpen, () => {
+const hasChatInteracted = ref(false);
+let contextLoadedForKey = '';
+
+const ensureContextSuggestions = () => {
+  if (typeof window === 'undefined' || !isChatbotActive.value) return;
+  const ctxKey = `${props.pageContext?.path || ''}::${resolvedChatbotApiUrl.value}`;
+  if (contextLoadedForKey === ctxKey) return;
+  contextLoadedForKey = ctxKey;
+  loadContextSuggestions(resolvedChatbotApiUrl.value, props.pageContext);
+};
+
+const warmChatbot = () => {
+  hasChatInteracted.value = true;
+  ensureContextSuggestions();
+};
+
+const openChat = () => {
+  hasChatInteracted.value = true;
+  isChatOpen.value = true;
+  ensureContextSuggestions();
+};
+
+watch(isChatOpen, (open) => {
+  if (open) {
+    hasChatInteracted.value = true;
+    ensureContextSuggestions();
+  }
   syncMobileScrollLock();
 });
 
 watch(
   [() => props.pageContext, resolvedChatbotApiUrl],
   () => {
-    if (typeof window !== 'undefined' && isChatbotActive.value) {
-      loadContextSuggestions(resolvedChatbotApiUrl.value, props.pageContext);
+    contextLoadedForKey = '';
+    if (typeof window !== 'undefined' && isChatbotActive.value && (isChatOpen.value || hasChatInteracted.value)) {
+      ensureContextSuggestions();
     }
   },
   { deep: true }
@@ -485,10 +523,11 @@ watch(
 onMounted(() => {
   if (typeof window !== 'undefined') {
     hydrateStorage();
-    syncMobileScrollLock();
-    if (isChatbotActive.value) {
-      loadContextSuggestions(resolvedChatbotApiUrl.value, props.pageContext);
+    if (isChatOpen.value) {
+      hasChatInteracted.value = true;
+      ensureContextSuggestions();
     }
+    syncMobileScrollLock();
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', syncMobileScrollLock, { passive: true });
@@ -573,7 +612,11 @@ if (route) {
   --fw-size: 54px;
   --fw-base: 24px;
   --fw-gap: 12px;
-  --fw-edge: 22px;
+  --fw-center: 56px;
+  --fw-edge: calc(var(--fw-center) - (var(--fw-size) / 2));
+  --fw-chatbot-h: 64px;
+  --fw-chatbot-w: 100px;
+  --fw-chatbot-edge: calc(var(--fw-center) - (var(--fw-chatbot-w) / 2));
   --fw-icon: 28px;
   --fw-icon-sm: 24px;
 
@@ -603,11 +646,27 @@ if (route) {
 }
 
 .floating-chatbot-wrapper.pos-right {
-  right: var(--fw-edge);
+  right: var(--fw-chatbot-edge);
 }
 
 .floating-chatbot-wrapper.pos-left {
+  left: var(--fw-chatbot-edge);
+}
+
+.floating-chatbot-wrapper.is-chat-open.pos-right {
+  right: var(--fw-edge);
+}
+
+.floating-chatbot-wrapper.is-chat-open.pos-left {
   left: var(--fw-edge);
+}
+
+@media (max-width: 991.98px) {
+  .floating-widgets-container {
+    --fw-center: 52px;
+    --fw-chatbot-h: 56px;
+    --fw-chatbot-w: 88px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -615,7 +674,9 @@ if (route) {
     --fw-size: 44px;
     --fw-base: 16px;
     --fw-gap: 10px;
-    --fw-edge: 14px;
+    --fw-center: 44px;
+    --fw-chatbot-h: 48px;
+    --fw-chatbot-w: 75px;
     --fw-icon: 22px;
     --fw-icon-sm: 20px;
   }

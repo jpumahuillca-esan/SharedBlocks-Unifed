@@ -7,6 +7,13 @@
       class="chat-bubble-row"
       :class="msg.role === 'user' ? 'row-user' : 'row-bot'"
     >
+      <div
+        v-if="msg.role !== 'user'"
+        class="bot-msg-avatar"
+        aria-hidden="true"
+      >
+        <ArcisMascotSvg variant="esan" :size="26" :animated="false" />
+      </div>
       <div class="chat-bubble" :class="msg.role === 'user' ? 'bubble-user' : 'bubble-bot'">
         <div
           class="bubble-text"
@@ -16,9 +23,13 @@
       </div>
     </div>
 
-    <!-- Indicador de 'Escribiendo...' -->
-    <div v-if="isTyping" class="chat-bubble-row row-bot">
+    <!-- Indicador animado con botcito pensante -->
+    <div v-if="isTyping" class="chat-bubble-row row-bot row-bot--typing">
+      <div class="bot-msg-avatar bot-msg-avatar--thinking" aria-hidden="true">
+        <ArcisMascotSvg variant="esan" :thinking="true" :size="36" />
+      </div>
       <div class="chat-bubble bubble-bot typing-bubble">
+        <span class="typing-label">Pensando</span>
         <span class="dot"></span>
         <span class="dot"></span>
         <span class="dot"></span>
@@ -47,6 +58,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import ArcisMascotSvg from './ArcisMascotSvg.vue';
 import {
   formatMessage,
   type ChatMessageItem,
@@ -124,6 +136,19 @@ defineExpose({
 
 .row-bot {
   justify-content: flex-start;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.bot-msg-avatar {
+  flex-shrink: 0;
+  line-height: 0;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+}
+
+.bot-msg-avatar--thinking {
+  filter: drop-shadow(0 3px 8px rgba(227, 17, 64, 0.22));
 }
 
 .chat-bubble {
@@ -132,6 +157,10 @@ defineExpose({
   border-radius: 14px;
   font-size: 0.83rem;
   line-height: 1.48;
+}
+
+.row-bot .chat-bubble {
+  max-width: calc(100% - 36px);
 }
 
 .bubble-user {
@@ -217,10 +246,17 @@ defineExpose({
 
 /* TYPING DOTS */
 .typing-bubble {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 10px 14px;
+}
+
+.typing-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-right: 3px;
 }
 
 .typing-bubble .dot {
