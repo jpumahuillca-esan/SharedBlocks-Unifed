@@ -4,14 +4,15 @@
   .graduate-profile-section {
     width: 100%;
     padding-block: var(--ds-spacing-xl);
-    background: var(--ds-color-background-light);
+    background: var(--ds-color-background-default);
+    border-bottom: 1px solid var(--ds-color-border-subtle, #ccd3dc);
     box-sizing: border-box;
   }
 
   .graduate-profile-section__container {
     display: flex;
     flex-direction: column;
-    gap: var(--ds-spacing-sm);
+    gap: var(--ds-spacing-md);
     width: min(100%, var(--ds-container-max));
     margin-inline: auto;
     padding-inline: var(--ds-container-padding-x);
@@ -47,8 +48,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: var(--ds-space-5);
-    width: min(100%, 860px);
-    margin-inline: auto;
+    width: 100%;
   }
 
   .graduate-profile-section__card {
@@ -59,10 +59,11 @@
     height: 100%;
     padding: var(--ds-spacing-md);
     border: 0;
-    border-top: 4px solid var(--ds-color-esan-corp);
+    border-top: 4px solid var(--ds-color-esan-corp, #e3173e);
     border-radius: var(--ds-radius-sm);
     background: var(--ds-color-background-default);
     color: var(--ds-color-text-primary);
+    box-shadow: var(--ds-shadow-sm, 0 2px 8px 0 rgba(9, 8, 31, 0.1));
     box-sizing: border-box;
   }
 
@@ -110,6 +111,14 @@
   }
 
   @include bp.container-down('sm') {
+    .graduate-profile-section {
+      padding-block: var(--ds-spacing-lg);
+    }
+
+    .graduate-profile-section__title {
+      font-size: var(--ds-heading-md);
+    }
+
     .graduate-profile-section__grid { grid-template-columns: minmax(0, 1fr); }
   }
 }

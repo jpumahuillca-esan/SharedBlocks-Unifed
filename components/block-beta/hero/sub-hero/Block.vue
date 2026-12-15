@@ -13,6 +13,7 @@
       :logo="logo"
       :logo-alt="logoAlt"
       :eyebrow="eyebrow"
+      :show-eyebrow-dot="showEyebrowDot"
       :eyebrow-as-h1="eyebrowAsH1"
       :title="title"
       :desc="desc"
@@ -35,6 +36,7 @@ const props = defineProps<{ data: any }>();
 const logo = computed(() => normalizeHeroLogo(props.data?.logo));
 const logoAlt = computed(() => props.data?.logoAlt ?? '');
 const eyebrow = computed(() => props.data?.eyebrow ?? '');
+const showEyebrowDot = computed(() => props.data?.showEyebrowDot !== false);
 const eyebrowAsH1 = computed(() => props.data?.eyebrowAsH1 === true);
 const title = computed(() => props.data?.title ?? '');
 const desc = computed(() => props.data?.desc ?? '');

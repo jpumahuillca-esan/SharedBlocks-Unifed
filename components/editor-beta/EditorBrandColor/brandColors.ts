@@ -10,7 +10,8 @@
 export type BrandColorGroupId =
   | 'corporate'
   | 'university'
-  | 'gsb';
+  | 'gsb'
+  | 'surfaces';
 
 export interface BrandColorOption {
   label: string;
@@ -30,10 +31,41 @@ export interface BrandColorGroup {
  * debe utilizar --ds-color-text-primary.
  */
 export const DARK_TEXT_BACKGROUND_TOKENS = new Set<string>([
+  '--ds-color-background-default',
+  '--ds-color-background-light',
+  '--ds-color-white',
+  '--ds-color-gsb-ee',
   '--ds-color-univ-communications',
   '--ds-color-univ-law',
   '--ds-color-univ-psychology',
 ]);
+
+export const BASE_SURFACE_COLOR_GROUP: BrandColorGroup = {
+  id: 'surfaces',
+  label: 'Superficies base',
+  colors: [
+    {
+      label: 'Blanco',
+      token: '--ds-color-background-default',
+    },
+    {
+      label: 'Gris claro',
+      token: '--ds-color-background-light',
+    },
+    {
+      label: 'Celeste EE',
+      token: '--ds-color-gsb-ee',
+    },
+    {
+      label: 'Azul oscuro',
+      token: '--ds-color-background-dark',
+    },
+    {
+      label: 'Carbón (oscuro)',
+      token: '--ds-color-background-inverse',
+    },
+  ],
+};
 
 export const BRAND_COLOR_GROUPS: BrandColorGroup[] = [
   {
@@ -210,6 +242,11 @@ const ALL_BRAND_COLOR_TOKENS = new Set(
   ),
 );
 
+const ALL_SURFACE_AND_BRAND_COLOR_TOKENS = new Set([
+  ...BASE_SURFACE_COLOR_GROUP.colors.map((color) => color.token),
+  ...ALL_BRAND_COLOR_TOKENS,
+]);
+
 export const normalizeBrandColorToken = (
   value: unknown,
 ): string => {
@@ -221,6 +258,27 @@ export const normalizeBrandColorToken = (
   }
 
   return DEFAULT_BRAND_COLOR_TOKEN;
+};
+
+export const normalizeSurfaceOrBrandColorToken = (
+  value: unknown,
+  fallback = '--ds-color-background-default',
+): string => {
+  const aliased =
+    value === '--ds-color-surface-primary'
+      ? '--ds-color-esan-corp'
+      : value === '--ds-color-white'
+        ? '--ds-color-background-default'
+        : value;
+
+  if (
+    typeof aliased === 'string' &&
+    ALL_SURFACE_AND_BRAND_COLOR_TOKENS.has(aliased)
+  ) {
+    return aliased;
+  }
+
+  return fallback;
 };
 
 export const getBrandColorGroup = (

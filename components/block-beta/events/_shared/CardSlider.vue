@@ -10,7 +10,7 @@
     </div>
 
     <!-- Los puntos solo existen si de verdad hay contenido fuera de la vista -->
-    <div v-if="overflows && count > 1" class="card-slider__dots">
+    <div v-if="overflows && dotCount > 1" class="card-slider__dots">
       <!--
         Anclas y no <button>, por la decisión de proyecto que documenta
         AtomButton. Un ancla sin destino no es interactiva por sí sola, así que
@@ -18,13 +18,13 @@
         teclado. Mismo patrón que las flechas del hero (HeroControls).
       -->
       <a
-        v-for="i in count"
+        v-for="i in dotCount"
         :key="i"
         class="card-slider__dot"
         :class="{ 'is-active': active === i - 1 }"
         role="button"
         tabindex="0"
-        :aria-label="`Ir a la tarjeta ${i}`"
+        :aria-label="groupByPage ? `Ir a la página ${i}` : `Ir a la tarjeta ${i}`"
         :aria-current="active === i - 1 ? 'true' : undefined"
         @click="goTo(i - 1)"
         @keydown="activate($event, i - 1)"
@@ -44,18 +44,23 @@
  * un punto de quiebre: así funciona igual si el bloque vive en una columna
  * estrecha de la página que si ocupa todo el ancho.
  */
-import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
 
 const props = defineProps<{
   /** Cuántas tarjetas hay dentro. Define cuántos puntos se dibujan. */
   count: number;
   /** Columnas configuradas en el editor, para la vista en rejilla. */
   columns: number;
+  /** Agrupa los puntos por vista completa (p. ej. 2 ítems visibles por slide). */
+  groupByPage?: boolean;
 }>();
 
 const track = ref<HTMLElement | null>(null);
 const overflows = ref(false);
 const active = ref(0);
+const pageStarts = ref<number[]>([0]);
+
+const dotCount = computed(() => (props.groupByPage ? pageStarts.value.length : props.count));
 
 /** ¿Hay contenido fuera de la vista? El margen evita falsos positivos. */
 const measure = () => {
@@ -63,16 +68,46 @@ const measure = () => {
   if (!el) return;
 
   overflows.value = el.scrollWidth - el.clientWidth > 2;
+
+  if (props.groupByPage) {
+    const children = Array.from(el.children) as HTMLElement[];
+    if (!overflows.value || children.length <= 1) {
+      pageStarts.value = [0];
+    } else {
+      const contentOrigin = el.getBoundingClientRect().left - el.scrollLeft;
+      const viewportWidth = el.clientWidth;
+      let perPage = 0;
+
+      for (const child of children) {
+        const right = child.getBoundingClientRect().right - contentOrigin;
+        if (right <= viewportWidth + 4) {
+          perPage += 1;
+        } else {
+          break;
+        }
+      }
+
+      perPage = Math.max(1, perPage);
+      const starts: number[] = [];
+      for (let i = 0; i < children.length; i += perPage) {
+        starts.push(i);
+      }
+      pageStarts.value = starts.length ? starts : [0];
+    }
+  }
+
   syncActive();
 };
 
-/** Marca como activa la tarjeta cuyo borde está más cerca del inicio visible. */
+/** Marca como activa la tarjeta (o página) cuyo inicio está más cerca del borde visible. */
 const syncActive = () => {
   const el = track.value;
   if (!el) return;
 
   const children = Array.from(el.children) as HTMLElement[];
   if (!children.length) return;
+
+  const indices = props.groupByPage ? pageStarts.value : children.map((_, i) => i);
 
   /*
    * Caso del final del recorrido.
@@ -83,28 +118,48 @@ const syncActive = () => {
    * carril está al final, la activa es la última por definición.
    */
   if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) {
-    active.value = children.length - 1;
+    active.value = indices.length - 1;
     return;
   }
 
   let nearest = 0;
   let minDistance = Infinity;
 
-  children.forEach((child, i) => {
-    const distance = Math.abs(child.offsetLeft - el.offsetLeft - el.scrollLeft);
-    if (distance < minDistance) {
-      minDistance = distance;
-      nearest = i;
-    }
-  });
+  if (props.groupByPage) {
+    const trackLeft = el.getBoundingClientRect().left;
+    indices.forEach((childIndex, dotIndex) => {
+      const child = children[childIndex];
+      if (!child) return;
+      const distance = Math.abs(child.getBoundingClientRect().left - trackLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearest = dotIndex;
+      }
+    });
+  } else {
+    children.forEach((child, i) => {
+      const distance = Math.abs(child.offsetLeft - el.offsetLeft - el.scrollLeft);
+      if (distance < minDistance) {
+        minDistance = distance;
+        nearest = i;
+      }
+    });
+  }
 
   active.value = nearest;
 };
 
 const goTo = (index: number) => {
   const el = track.value;
-  const child = el?.children[index] as HTMLElement | undefined;
-  if (!child) return;
+  const targetIndex = props.groupByPage ? (pageStarts.value[index] ?? 0) : index;
+  const child = el?.children[targetIndex] as HTMLElement | undefined;
+  if (!el || !child) return;
+
+  if (props.groupByPage) {
+    const left = child.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    el.scrollTo({ left, behavior: 'smooth' });
+    return;
+  }
 
   /*
    * scrollIntoView respeta el scroll-padding del carril y, con 'nearest' en el

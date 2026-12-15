@@ -29,9 +29,19 @@
     <EditorBrandColor
       v-model="localData.accentColorToken"
       data-edit-target="accentColorToken"
-      class="mb-3"
+      class="mb-2"
       label="Color del borde superior de las tarjetas"
     />
+
+    <div class="mb-3" data-edit-target="columns">
+      <label class="form-label small fw-semibold mb-1">Columnas del directorio</label>
+      <select v-model.number="localData.columns" class="form-select form-select-sm">
+        <option :value="1">1 columna</option>
+        <option :value="2">2 columnas (por defecto)</option>
+        <option :value="3">3 columnas</option>
+        <option :value="4">4 columnas</option>
+      </select>
+    </div>
 
     <hr />
 

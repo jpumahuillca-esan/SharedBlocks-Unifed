@@ -5,7 +5,6 @@
         <AtomHeading :level="2" size="h2" weight="semibold" class="graduate-profile-section__title" v-bind="edit('title')">
           {{ content.title }}
         </AtomHeading>
-        <span class="graduate-profile-section__rule" aria-hidden="true"></span>
       </header>
 
       <div v-if="content.cards.length" class="graduate-profile-section__grid">
@@ -25,9 +24,11 @@
           </div>
 
           <div v-if="card.items.length" class="graduate-profile-section__items">
-            <p v-for="(item, itemIndex) in card.items" :key="item.id" class="graduate-profile-section__item" v-bind="edit(`.items.${itemIndex}.text`)">
-              {{ item.text }}
-            </p>
+            <template v-for="(item, itemIndex) in card.items" :key="item.id">
+              <p v-if="item.text" class="graduate-profile-section__item" v-bind="edit(`.items.${itemIndex}.text`)">
+                {{ item.text }}
+              </p>
+            </template>
           </div>
         </article>
       </div>

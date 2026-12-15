@@ -48,7 +48,11 @@
         <div
           v-if="content.regions.length"
           class="sales-advisors__grid"
-          :style="{ '--sa-accent-color': `var(${content.accentColorToken})` }"
+          :class="`sales-advisors__grid--cols-${content.columns}`"
+          :style="{
+            '--sa-accent-color': `var(${content.accentColorToken})`,
+            '--sa-columns': String(content.columns),
+          }"
         >
           <article
             v-for="(region, regionIndex) in content.regions"

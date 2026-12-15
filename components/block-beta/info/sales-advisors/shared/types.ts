@@ -18,6 +18,7 @@ export interface SalesAdvisorsData {
   subtitle: string;
   groupTitle: string;
   accentColorToken: string;
+  columns: number;
   regions: SalesAdvisorRegion[];
 }
 
@@ -47,6 +48,7 @@ export const DEFAULT_SALES_ADVISORS: SalesAdvisorsData = {
   subtitle: 'Conocen a fondo cada programa y te ayudan a elegir el que encaja con tu perfil.',
   groupTitle: '¿Desde dónde estudiarías?',
   accentColorToken: '--ds-color-gsb-mba-secondary',
+  columns: 2,
   regions: [
     {
       id: 'reg-lima-ica',
@@ -96,6 +98,8 @@ export const normalizeSalesAdvisorsData = (
   const regions = Array.isArray(source.regions)
     ? source.regions
     : DEFAULT_SALES_ADVISORS.regions;
+  const parsedCols = Number(source.columns);
+  const columns = [1, 2, 3, 4].includes(parsedCols) ? parsedCols : DEFAULT_SALES_ADVISORS.columns;
 
   return {
     title: typeof source.title === 'string' ? source.title : DEFAULT_SALES_ADVISORS.title,
@@ -105,6 +109,7 @@ export const normalizeSalesAdvisorsData = (
       typeof source.accentColorToken === 'string' && source.accentColorToken
         ? source.accentColorToken
         : DEFAULT_SALES_ADVISORS.accentColorToken,
+    columns,
     regions: regions.map((region, regionIndex) => ({
       id: String(region?.id || `region-${regionIndex + 1}`),
       regionName: typeof region?.regionName === 'string' ? region.regionName : `Región ${regionIndex + 1}`,

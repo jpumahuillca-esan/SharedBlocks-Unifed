@@ -1,10 +1,14 @@
 <template>
   <section
     class="awards-featured-v2"
+    :class="{ 'awards-featured-v2--mobile-contrast': hasMobileContrastOverlay }"
     v-bind="edit('backgroundColorToken')"
     :style="{ backgroundColor: `var(${backgroundColorToken})` }"
   >
-    <div class="card-section awards awards-featured-v2__inner">
+    <div
+      class="card-section awards awards-featured-v2__inner"
+      :class="{ 'awards-featured-v2--odd': awards.length > 1 && awards.length % 2 === 1 }"
+    >
       <CardSectionHeader
         :eyebrow="data.eyebrow ? `— ${data.eyebrow}` : ''"
         eyebrow-as="span"
@@ -20,7 +24,7 @@
         </template>
       </CardSectionHeader>
 
-      <CardSlider v-if="awards.length" :count="awards.length" :columns="awards.length">
+      <CardSlider v-if="awards.length" :count="awards.length" :columns="awards.length" group-by-page>
         <div v-for="(award, i) in awards" :key="award.id" class="awards__item" v-bind="edit(`awards.${i}`)">
           <img
             v-if="award.image"
@@ -72,6 +76,11 @@ import { sanitizeTitleHtml } from '../../../../helpers/sanitizeTitleHtml';
 
 const backgroundColorToken = computed(() =>
   normalizeBrandColorToken(props.data?.backgroundColorToken),
+);
+const hasMobileContrastOverlay = computed(
+  () =>
+    backgroundColorToken.value === '--ds-color-esan-corp' &&
+    props.data?.mobileContrastOverlay !== false,
 );
 
 const titleContent = computed(() => sanitizeTitleHtml(props.data?.title));

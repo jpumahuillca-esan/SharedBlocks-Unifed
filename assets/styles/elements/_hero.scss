@@ -168,6 +168,11 @@
     background-color: var(--ds-color-surface-primary);
   }
 
+  .hero__eyebrow.hero__eyebrow--no-rule::after {
+    content: none;
+    display: none;
+  }
+
   .hero__subtitle {
     margin: 0;
     color: var(--ds-color-text-inverse);

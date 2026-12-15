@@ -1,5 +1,8 @@
 <template>
-  <section class="malla-curricular">
+  <section
+    class="malla-curricular"
+    :style="{ '--malla-bullet-color': `var(${dataNormalized.bulletColorToken || '--ds-color-esan-corp'})` }"
+  >
     <div class="malla-curricular__inner">
       <!-- Encabezado del bloque -->
       <header
@@ -129,10 +132,11 @@
         </p>
       </div>
 
-      <!-- Pie con enlaces a modalidades y descarga de brochure -->
+      <!-- Pie con enlaces a modalidades y botón de acción -->
       <footer
-        v-if="(dataNormalized.showModalities && dataNormalized.modalities?.length) || dataNormalized.showDownload"
+        v-if="(dataNormalized.showModalities && dataNormalized.modalities?.length) || (dataNormalized.showDownload && dataNormalized.downloadLabel)"
         class="malla-curricular__footer-actions"
+        :class="`malla-curricular__footer-actions--align-${dataNormalized.downloadAlign}`"
       >
         <div v-if="dataNormalized.showModalities && dataNormalized.modalities?.length" class="malla-curricular__modalities">
           <a
@@ -147,14 +151,12 @@
         </div>
 
         <a
-          v-if="dataNormalized.showDownload"
-          :href="dataNormalized.downloadUrl || '#'"
+          v-if="dataNormalized.showDownload && dataNormalized.downloadLabel"
+          :href="dataNormalized.downloadUrl || undefined"
           class="malla-curricular__download-btn"
-          target="_blank"
-          rel="noopener noreferrer"
-          v-bind="edit('downloadLabel')"
+          v-bind="{ ...edit('downloadLabel'), ...linkTargetAttrs(dataNormalized.downloadTarget) }"
         >
-          <AtomIcon name="download" :size="18" />
+          <AtomIcon v-if="dataNormalized.downloadIcon" :name="dataNormalized.downloadIcon" :size="18" aria-hidden="true" />
           <span>{{ dataNormalized.downloadLabel }}</span>
         </a>
       </footer>
@@ -169,6 +171,7 @@ import AtomHeading from '../../../atoms/AtomHeading.vue';
 import AtomText from '../../../atoms/AtomText.vue';
 import AtomIcon from '../../../atoms/AtomIcon.vue';
 import { useEditTarget } from '../../../../core/editFocus';
+import { linkTargetAttrs } from '../../../../helpers/linkTarget';
 import { sanitizeTitleHtml } from '../../../../helpers/sanitizeTitleHtml';
 import {
   buildMallaCurricularData,

@@ -34,6 +34,13 @@
       <span class="badge bg-secondary">{{ localData.years.length }}</span>
     </div>
 
+    <EditorBrandColor
+      v-model="localData.bulletColorToken"
+      data-edit-target="bulletColorToken"
+      label="Color global del cuadrito (para todos los ciclos)"
+      class="mb-3"
+    />
+
     <div class="malla-years-list mb-3">
       <CardAccordionItem
         v-for="(year, yIndex) in localData.years"
@@ -183,7 +190,7 @@
 
     <hr class="my-3" />
 
-    <h6 class="fw-bold small text-uppercase mb-2">Descarga de Malla</h6>
+    <h6 class="fw-bold small text-uppercase mb-2">Botón</h6>
 
     <div class="form-check form-switch mb-2">
       <input
@@ -193,22 +200,43 @@
         class="form-check-input"
       />
       <label for="malla-download-toggle" class="form-check-label small fw-semibold">
-        Mostrar botón de descarga
+        Mostrar botón
       </label>
     </div>
 
     <template v-if="localData.showDownload">
       <EditorText
         v-model="localData.downloadLabel"
+        data-edit-target="downloadLabel"
         label="Texto del botón"
-        placeholder="Descargar malla curricular"
+        placeholder="Ej. Ver descripción de cursos"
+        class="mb-2"
+      />
+
+      <div class="mb-2" data-edit-target="downloadAlign">
+        <label class="form-label small fw-semibold mb-1">Alineación</label>
+        <select v-model="localData.downloadAlign" class="form-select form-select-sm">
+          <option value="left">Izquierda</option>
+          <option value="center">Centro</option>
+          <option value="right">Derecha</option>
+        </select>
+      </div>
+
+      <EditorIcon
+        v-model="localData.downloadIcon"
+        data-edit-target="downloadIcon"
+        :optional="true"
+        label="Ícono (opcional)"
         class="mb-2"
       />
 
       <EditorUrl
         v-model="localData.downloadUrl"
-        label="Enlace del archivo (PDF / brochure)"
-        placeholder="https://.../malla-curricular.pdf"
+        v-model:target="localData.downloadTarget"
+        :sections="availableSections"
+        data-edit-target="downloadUrl"
+        label="Enlace del botón"
+        placeholder="https://... o #seccion"
         class="mb-2"
       />
     </template>
@@ -228,6 +256,8 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import CardAccordionItem from '../../events/_shared/CardAccordionItem.vue';
+import EditorBrandColor from '../../../editor-beta/EditorBrandColor/EditorBrandColor.vue';
+import EditorIcon from '../../../editor-beta/EditorIcon/EditorIcon.vue';
 import EditorText from '../../../editor-beta/EditorText/EditorText.vue';
 import EditorTextarea from '../../../editor-beta/EditorTextarea/EditorTextarea.vue';
 import EditorUrl from '../../../editor-beta/EditorUrl/EditorUrl.vue';
@@ -245,6 +275,7 @@ import { sanitizeTitleHtml } from '../../../../helpers/sanitizeTitleHtml';
 
 const props = defineProps<{
   modelValue: Partial<MallaCurricularData> | any;
+  availableSections?: Array<{ id: string; title?: string }>;
 }>();
 
 const emit = defineEmits(['update:modelValue']);

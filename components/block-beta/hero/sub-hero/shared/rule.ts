@@ -1,6 +1,6 @@
 export const SUBHERO_CONTENT_RULES = {
   eyebrow: {
-    maxLength: 28,
+    maxLength: 60,
   },
 
   title: {

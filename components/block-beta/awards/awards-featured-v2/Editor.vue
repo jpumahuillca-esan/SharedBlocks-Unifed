@@ -39,6 +39,26 @@
       class="mb-3"
     />
 
+    <div
+      v-if="localData.backgroundColorToken === '--ds-color-esan-corp'"
+      class="form-check form-switch mb-3"
+      data-edit-target="mobileContrastOverlay"
+    >
+      <input
+        id="awards-featured-v2-mobile-contrast"
+        v-model="localData.mobileContrastOverlay"
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+      />
+      <label class="form-check-label small fw-semibold" for="awards-featured-v2-mobile-contrast">
+        Contraste oscuro en mobile
+      </label>
+      <div class="form-text">
+        Aplica una capa oscura al 20% sobre el rojo corporativo en mobile para mejorar la lectura.
+      </div>
+    </div>
+
     <EditorTextarea
       v-model="localData.bottomText"
       data-edit-target="bottomText"
@@ -127,6 +147,7 @@ const build = (source: any) => ({
   linkTarget: normalizeLinkTarget(source?.linkTarget),
   bottomText: source?.bottomText ?? '',
   backgroundColorToken: normalizeBrandColorToken(source?.backgroundColorToken),
+  mobileContrastOverlay: source?.mobileContrastOverlay !== false,
   awards: Array.isArray(source?.awards) ? source.awards.slice(0, MAX_AWARDS).map(buildAward) : [],
 });
 

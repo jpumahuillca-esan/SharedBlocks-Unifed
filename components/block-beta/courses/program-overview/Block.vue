@@ -1,8 +1,14 @@
 <template>
-  <section class="program-overview-section">
+  <section
+    :class="['program-overview-section', `program-overview-section--${content.backgroundVariant}`]"
+    v-bind="edit('backgroundVariant')"
+  >
     <div class="program-overview__container">
       <!-- Parte 1: Sobre el programa -->
-      <div class="program-overview__about">
+      <div
+        v-if="content.title || content.intro || (content.showTable && content.rows.length) || (content.showActions && (content.primaryCtaLabel || content.secondaryCtaLabel))"
+        class="program-overview__about"
+      >
         <header v-if="content.title" class="program-overview__header">
           <AtomHeading
             v-bind="edit('title')"
@@ -13,7 +19,7 @@
           >
             {{ content.title }}
           </AtomHeading>
-          <span class="program-overview__rule" aria-hidden="true"></span>
+          <span v-if="content.showTitleRule" class="program-overview__rule" aria-hidden="true"></span>
         </header>
 
         <AtomText
@@ -26,7 +32,7 @@
           {{ content.intro }}
         </AtomText>
 
-        <dl v-if="content.rows.length" class="program-overview__table">
+        <dl v-if="content.showTable && content.rows.length" class="program-overview__table">
           <div
             v-for="(row, index) in content.rows"
             :key="row.id"
@@ -43,7 +49,7 @@
         </dl>
 
         <div
-          v-if="content.primaryCtaLabel || content.secondaryCtaLabel"
+          v-if="content.showActions && (content.primaryCtaLabel || content.secondaryCtaLabel)"
           class="program-overview__actions"
         >
           <AtomButton
@@ -71,10 +77,10 @@
 
       <!-- Parte 2: Mosaico de beneficios -->
       <div
-        v-if="content.benefitsTitle || content.mosaicCells.length"
+        v-if="content.benefitsTitle || content.mosaicCells.length || safeMosaicFootnote"
         class="program-overview__benefits"
       >
-        <span class="program-overview__divider" aria-hidden="true"></span>
+        <span v-if="content.showBenefitsDivider" class="program-overview__divider" aria-hidden="true"></span>
 
         <AtomHeading
           v-if="content.benefitsTitle"
@@ -150,6 +156,13 @@
             </template>
           </div>
         </div>
+
+        <div
+          v-if="safeMosaicFootnote"
+          class="program-overview__footnote"
+          v-html="safeMosaicFootnote"
+          v-bind="edit('mosaicFootnote')"
+        ></div>
       </div>
 
       <!-- Parte 3: Reconocimientos -->
@@ -157,7 +170,7 @@
         v-if="content.recognitionsTitle || content.recognitions.length"
         class="program-overview__recognitions"
       >
-        <span class="program-overview__divider" aria-hidden="true"></span>
+        <span v-if="content.showRecognitionsDivider" class="program-overview__divider" aria-hidden="true"></span>
 
         <header v-if="content.recognitionsTitle" class="program-overview__rec-header">
           <AtomHeading
@@ -169,7 +182,7 @@
           >
             {{ content.recognitionsTitle }}
           </AtomHeading>
-          <span class="program-overview__rule" aria-hidden="true"></span>
+          <span v-if="content.showRecognitionsRule" class="program-overview__rule" aria-hidden="true"></span>
         </header>
 
         <div v-if="content.recognitions.length" class="program-overview__logos">
@@ -208,6 +221,7 @@ import { resolveBrandContentToken } from '../../../editor-beta/EditorBrandColor/
 import { useEditTarget } from '../../../../core/editFocus';
 import { imageFocusProfilesStyle } from '../../../../helpers/imageFocus';
 import { normalizeLinkTarget } from '../../../../helpers/linkTarget';
+import { sanitizeRichHtml } from '../../../../helpers/sanitizeRichHtml';
 import {
   normalizeProgramOverviewData,
   type ProgramOverviewData,
@@ -217,6 +231,7 @@ const props = defineProps<{ data?: Partial<ProgramOverviewData> }>();
 
 const edit = useEditTarget();
 const content = computed(() => normalizeProgramOverviewData(props.data));
+const safeMosaicFootnote = computed(() => sanitizeRichHtml(content.value.mosaicFootnote));
 
 const LIGHT_CELL_TOKENS = new Set([
   '--ds-color-background-default',

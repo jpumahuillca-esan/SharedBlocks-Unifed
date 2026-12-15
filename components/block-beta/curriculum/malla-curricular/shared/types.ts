@@ -3,6 +3,8 @@
  * Lámina Figma: [Section-Carreras-Pregradol] (node 2319:45659)
  */
 
+import { normalizeBrandColorToken } from '../../../../editor-beta/EditorBrandColor/brandColors';
+
 export interface MallaCourse {
   id: string;
   name: string;
@@ -27,6 +29,8 @@ export interface MallaYear {
   cycles: MallaCycle[];
 }
 
+export type MallaButtonAlign = 'left' | 'center' | 'right';
+
 export interface MallaCurricularData {
   eyebrow?: string;
   title: string;
@@ -39,6 +43,10 @@ export interface MallaCurricularData {
   showDownload?: boolean;
   downloadLabel?: string;
   downloadUrl?: string;
+  downloadTarget?: string;
+  downloadIcon?: string;
+  downloadAlign?: MallaButtonAlign;
+  bulletColorToken?: string;
   footnote?: string;
 }
 
@@ -230,13 +238,26 @@ export const buildMallaCurricularData = (source: any): MallaCurricularData => ({
       courses: Array.isArray(cycle?.courses) ? cycle.courses : [],
     })),
   })),
+  bulletColorToken:
+    typeof source?.bulletColorToken === 'string' && source.bulletColorToken.trim()
+      ? normalizeBrandColorToken(source.bulletColorToken)
+      : '--ds-color-esan-corp',
   showAlert: source?.showAlert !== false,
   alertText: source?.alertText || 'El plan de estudios puede tener cambios y modificaciones.',
   showModalities: source?.showModalities === true,
   modalities: Array.isArray(source?.modalities) && source.modalities.length ? source.modalities : DEFAULT_MODALITIES,
   showDownload: source?.showDownload === true,
-  downloadLabel: source?.downloadLabel || 'Descargar malla curricular',
-  downloadUrl: source?.downloadUrl || '#',
+  downloadLabel:
+    typeof source?.downloadLabel === 'string'
+      ? source.downloadLabel.trim()
+      : 'Descargar malla curricular',
+  downloadUrl: typeof source?.downloadUrl === 'string' ? source.downloadUrl : '#',
+  downloadTarget: typeof source?.downloadTarget === 'string' ? source.downloadTarget : '_blank',
+  downloadIcon: typeof source?.downloadIcon === 'string' ? source.downloadIcon.trim() : 'download',
+  downloadAlign:
+    source?.downloadAlign === 'center' || source?.downloadAlign === 'right'
+      ? source.downloadAlign
+      : 'left',
   footnote: typeof source?.footnote === 'string' ? source.footnote : '',
 });
 

@@ -108,8 +108,10 @@ export interface HeroSlideItem {
     logo: string;
     logoAlt: string;
     logoHeight?: number;
-    /** Línea corta sobre el título (con filete rojo). */
+    /** Línea corta sobre el título (con filete rojo opcional). */
     eyebrow: string;
+    /** Si es `false`, oculta la línea decorativa roja debajo del antetítulo. */
+    showEyebrowRule?: boolean;
     /** Subtítulo opcional encima del título en Bricolage Grotesque regular (sin filete). */
     subtitle?: string;
     title: string;

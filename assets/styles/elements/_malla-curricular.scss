@@ -215,7 +215,7 @@
         flex: 0 0 8px;
         width: 8px;
         height: 8px;
-        background-color: var(--ds-color-esan-corp);
+        background-color: var(--malla-bullet-color, var(--ds-color-esan-corp));
       }
 
       &__name {
@@ -280,14 +280,27 @@
       }
     }
 
-    /* Enlaces a modalidades y descarga */
+    /* Enlaces a modalidades y botón */
     &__footer-actions {
       display: flex;
       align-items: center;
       justify-content: flex-start;
       flex-wrap: wrap;
       gap: 20px;
+      width: 100%;
       padding-top: 8px;
+
+      &--align-left {
+        justify-content: flex-start;
+      }
+
+      &--align-center {
+        justify-content: center;
+      }
+
+      &--align-right {
+        justify-content: flex-end;
+      }
     }
 
     &__modalities {

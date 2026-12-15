@@ -72,7 +72,7 @@
 
   .sales-advisors__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--sa-columns, 2), minmax(0, 1fr));
     gap: var(--ds-spacing-sm);
     align-items: start;
     width: 100%;
@@ -158,6 +158,13 @@
     &:focus-visible {
       outline: 2px solid var(--ds-color-border-focus);
       outline-offset: 2px;
+    }
+  }
+
+  @include bp.container-down('md') {
+    .sales-advisors__grid--cols-3,
+    .sales-advisors__grid--cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
