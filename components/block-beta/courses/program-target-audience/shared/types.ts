@@ -2,7 +2,6 @@ import {
   normalizeImageFocusProfiles,
   type ImageFocusProfiles,
 } from '../../../../../helpers/imageFocus';
-import { sanitizeRichHtml } from '../../../../../helpers/sanitizeRichHtml';
 
 export type ProgramTargetBackgroundVariant = 'default' | 'light';
 
@@ -45,9 +44,7 @@ const sanitizeCardHtml = (value: unknown, fallback = ''): string => {
   if (typeof value !== 'string') return fallback;
   const trimmed = value.trim();
   if (!trimmed) return '';
-  const safe = trimmed.includes('<') ? sanitizeRichHtml(trimmed) : `<p>${trimmed}</p>`;
-  const plain = safe.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim();
-  return plain ? safe : '';
+  return trimmed.includes('<') ? value : `<p>${trimmed}</p>`;
 };
 
 export const createProgramTargetRow = (

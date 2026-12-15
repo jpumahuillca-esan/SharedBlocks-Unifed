@@ -2,21 +2,11 @@ import {
   normalizeImageFocusProfiles,
   type ImageFocusProfiles,
 } from '../../../../../helpers/imageFocus';
-import { sanitizeRichHtml } from '../../../../../helpers/sanitizeRichHtml';
 
 export type BenefitsMosaicBackgroundVariant = 'default' | 'light';
 export type BenefitsMosaicCellType = 'card' | 'image';
 export type BenefitsMosaicCtaVariant = 'link' | 'secondary' | 'primary';
 export type BenefitsMosaicCtaAlign = 'left' | 'center' | 'right';
-
-export const MOSAIC_SURFACE_PRESETS = [
-  { label: 'Rojo ESAN', token: '--ds-color-surface-primary' },
-  { label: 'Blanco', token: '--ds-color-background-default' },
-  { label: 'Oscuro (carbón)', token: '--ds-color-background-inverse' },
-  { label: 'Celeste GSB', token: '--ds-color-gsb-ee' },
-  { label: 'Azul MBA', token: '--ds-color-gsb-mba-primary' },
-  { label: 'Gris claro', token: '--ds-color-background-light' },
-] as const;
 
 export interface BenefitsMosaicCell {
   id: string;
@@ -60,9 +50,7 @@ const sanitizeFootnoteHtml = (value: unknown, fallback = ''): string => {
   if (typeof value !== 'string') return fallback;
   const trimmed = value.trim();
   if (!trimmed) return '';
-  const safe = trimmed.includes('<') ? sanitizeRichHtml(trimmed) : `<p>${trimmed}</p>`;
-  const plain = safe.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim();
-  return plain ? safe : '';
+  return trimmed.includes('<') ? value : `<p>${trimmed}</p>`;
 };
 
 export const createBenefitsMosaicCell = (
@@ -73,7 +61,7 @@ export const createBenefitsMosaicCell = (
   bgColorToken:
     typeof overrides.bgColorToken === 'string' && overrides.bgColorToken.trim()
       ? overrides.bgColorToken.trim()
-      : '--ds-color-surface-primary',
+      : '--ds-color-esan-corp',
   icon: typeof overrides.icon === 'string' ? overrides.icon.trim() : 'award',
   title: typeof overrides.title === 'string' ? overrides.title : 'Nuevo beneficio',
   description: typeof overrides.description === 'string' ? overrides.description : '',
@@ -95,7 +83,7 @@ export const DEFAULT_BENEFITS_MOSAIC: BenefitsMosaicData = {
     createBenefitsMosaicCell({
       id: 'bm-2',
       type: 'card',
-      bgColorToken: '--ds-color-surface-primary',
+      bgColorToken: '--ds-color-esan-corp',
       icon: 'graduation-cap',
       title: 'Inicia tu maestría',
       description:

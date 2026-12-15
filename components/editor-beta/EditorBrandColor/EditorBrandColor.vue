@@ -63,7 +63,7 @@
         class="form-select form-select-sm mb-2"
       >
         <option
-          v-for="group in BRAND_COLOR_GROUPS"
+          v-for="group in availableGroups"
           :key="group.id"
           :value="group.id"
         >
@@ -134,11 +134,10 @@ import {
 } from 'vue';
 
 import {
+  BASE_SURFACE_COLOR_GROUP,
   BRAND_COLOR_GROUPS,
   DEFAULT_BRAND_COLOR_GROUP,
-  findBrandGroupByToken,
-  getBrandColorGroup,
-  normalizeBrandColorToken,
+  DEFAULT_BRAND_COLOR_TOKEN,
   resolveBrandContentToken,
   type BrandColorGroupId,
 } from './brandColors';
@@ -147,9 +146,11 @@ const props = withDefaults(
   defineProps<{
     modelValue: string;
     label?: string;
+    includeSurfaces?: boolean;
   }>(),
   {
     label: 'Color institucional',
+    includeSurfaces: false,
   },
 );
 
@@ -162,73 +163,83 @@ const emit = defineEmits<{
 
 const isOpen = ref(false);
 
-const normalizedValue = computed(() =>
-  normalizeBrandColorToken(
-    props.modelValue,
-  ),
+const availableGroups = computed(() =>
+  props.includeSurfaces
+    ? [...BRAND_COLOR_GROUPS, BASE_SURFACE_COLOR_GROUP]
+    : BRAND_COLOR_GROUPS,
 );
 
-const initialGroup =
-  findBrandGroupByToken(
-    normalizedValue.value,
-  );
+const availableTokens = computed(() =>
+  new Set(availableGroups.value.flatMap((group) => group.colors.map((c) => c.token))),
+);
 
-const selectedGroupId =
-  ref<BrandColorGroupId>(
-    initialGroup?.id ??
-      DEFAULT_BRAND_COLOR_GROUP,
+const resolveAliasToken = (value: unknown): unknown =>
+  value === '--ds-color-surface-primary' ? '--ds-color-esan-corp' : value;
+
+const normalizeToken = (value: unknown): string => {
+  const aliased = resolveAliasToken(value);
+  return typeof aliased === 'string' && availableTokens.value.has(aliased)
+    ? aliased
+    : DEFAULT_BRAND_COLOR_TOKEN;
+};
+
+const findGroupForToken = (token: unknown) => {
+  const aliased = resolveAliasToken(token);
+  if (typeof aliased === 'string') {
+    const match = availableGroups.value.find((group) =>
+      group.colors.some((color) => color.token === aliased),
+    );
+    if (match) return match;
+  }
+  return (
+    availableGroups.value.find((group) => group.id === DEFAULT_BRAND_COLOR_GROUP) ??
+    availableGroups.value[0]
   );
+};
+
+const normalizedValue = computed(() => normalizeToken(props.modelValue));
+
+const initialGroup = findGroupForToken(normalizedValue.value);
+
+const selectedGroupId = ref<BrandColorGroupId>(
+  initialGroup?.id ?? DEFAULT_BRAND_COLOR_GROUP,
+);
 
 const selectedColorGroup = computed(() =>
-  findBrandGroupByToken(
-    normalizedValue.value,
-  ),
+  findGroupForToken(normalizedValue.value),
 );
 
 const selectedColor = computed(() => {
-  const group =
-    selectedColorGroup.value;
+  const group = selectedColorGroup.value;
 
   return (
-    group.colors.find(
-      (color) =>
-        color.token ===
-        normalizedValue.value,
-    ) ??
+    group.colors.find((color) => color.token === normalizedValue.value) ??
     group.colors[0]
   );
 });
 
 const visibleColors = computed(() =>
-  getBrandColorGroup(
-    selectedGroupId.value,
+  (
+    availableGroups.value.find((group) => group.id === selectedGroupId.value) ??
+    availableGroups.value[0]
   ).colors,
 );
 
 const usesDarkContent = computed(
   () =>
-    resolveBrandContentToken(
-      normalizedValue.value,
-    ) ===
-    '--ds-color-text-primary',
+    resolveBrandContentToken(normalizedValue.value) === '--ds-color-text-primary',
 );
 
 const togglePicker = () => {
   isOpen.value = !isOpen.value;
 
   if (isOpen.value) {
-    selectedGroupId.value =
-      selectedColorGroup.value.id;
+    selectedGroupId.value = selectedColorGroup.value.id;
   }
 };
 
-const selectColor = (
-  token: string,
-) => {
-  emit(
-    'update:modelValue',
-    normalizeBrandColorToken(token),
-  );
+const selectColor = (token: string) => {
+  emit('update:modelValue', normalizeToken(token));
 
   isOpen.value = false;
 };
@@ -237,10 +248,7 @@ watch(
   () => props.modelValue,
   (value) => {
     if (!isOpen.value) {
-      selectedGroupId.value =
-        findBrandGroupByToken(
-          value,
-        ).id;
+      selectedGroupId.value = findGroupForToken(value).id;
     }
   },
 );

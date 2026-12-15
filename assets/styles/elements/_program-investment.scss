@@ -155,6 +155,22 @@
       padding-left: 1.5rem;
     }
 
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li[data-list='bullet'] {
+      list-style: disc;
+    }
+
+    li[data-list='ordered'] {
+      list-style: decimal;
+    }
+
     :where(strong, b) {
       font-weight: var(--ds-weight-bold);
     }

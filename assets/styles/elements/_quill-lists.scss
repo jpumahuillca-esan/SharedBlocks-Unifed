@@ -1,0 +1,37 @@
+/* Compatibilidad Quill 2 (data-list="bullet" dentro de <ol>) sobre vue-quill.snow.css (Quill 1). */
+.ql-container.ql-snow .ql-editor ol > li[data-list='bullet'],
+.ql-container.ql-snow .ql-editor ol > li[data-list='checked'],
+.ql-container.ql-snow .ql-editor ol > li[data-list='unchecked'] {
+  counter-increment: none;
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list='bullet']::before,
+.ql-container.ql-snow .ql-editor ol > li[data-list='checked']::before,
+.ql-container.ql-snow .ql-editor ol > li[data-list='unchecked']::before {
+  content: none;
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list] > .ql-ui::before {
+  display: inline-block;
+  width: 1.2em;
+  margin-left: -1.5em;
+  margin-right: 0.3em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list='bullet'] > .ql-ui::before {
+  content: '\2022';
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list='checked'] > .ql-ui::before {
+  content: '\2611';
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list='unchecked'] > .ql-ui::before {
+  content: '\2610';
+}
+
+.ql-container.ql-snow .ql-editor ol > li[data-list='ordered'] > .ql-ui::before {
+  content: none;
+}

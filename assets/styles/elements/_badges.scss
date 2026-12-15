@@ -61,6 +61,11 @@
     color: rgba(255, 255, 255, 0.85);
   }
 
+  .eyebrow--no-dot::before {
+    content: none;
+    display: none;
+  }
+
   .badge.badge--brand,
   .badge.badge--brand-solid,
   .badge.badge--neutral,

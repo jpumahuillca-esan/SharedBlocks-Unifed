@@ -103,29 +103,12 @@
           </template>
 
           <template v-else>
-            <div class="mb-2">
-              <label class="form-label small fw-semibold mb-1">Fondo de la tarjeta</label>
-              <select
-                :value="surfacePresetValue(cell.bgColorToken)"
-                class="form-select form-select-sm mb-2"
-                @change="onSurfacePresetChange(cell, $event)"
-              >
-                <option
-                  v-for="preset in MOSAIC_SURFACE_PRESETS"
-                  :key="preset.token"
-                  :value="preset.token"
-                >
-                  {{ preset.label }}
-                </option>
-                <option value="__custom__">Color de marca personalizado</option>
-              </select>
-
-              <EditorBrandColor
-                v-if="isCustomBrandColor(cell)"
-                v-model="cell.bgColorToken"
-                label="Paleta de marca"
-              />
-            </div>
+            <EditorBrandColor
+              v-model="cell.bgColorToken"
+              include-surfaces
+              class="mb-2"
+              label="Fondo de la tarjeta"
+            />
 
             <EditorIcon
               v-model="cell.icon"
@@ -244,7 +227,6 @@ import {
 } from '../../../../helpers/imageFocus';
 import {
   createBenefitsMosaicCell,
-  MOSAIC_SURFACE_PRESETS,
   normalizeBenefitsMosaicData,
   type BenefitsMosaicCell,
   type BenefitsMosaicData,
@@ -266,10 +248,7 @@ const toolbar = [['bold', 'italic'], ['clean']];
 const localData = ref(normalizeBenefitsMosaicData(props.modelValue));
 const openSection = ref<SectionKey | null>('cells');
 const openCellIndex = ref<number | null>(null);
-const customTokenCells = ref<Record<string, boolean>>({});
 const editFocus = inject(EDIT_FOCUS_KEY, null);
-
-const PRESET_TOKENS = new Set<string>(MOSAIC_SURFACE_PRESETS.map((p) => p.token));
 
 const cellFocusModes = createImageFocusModes({
   web: '1 / 1',
@@ -279,25 +258,6 @@ const cellFocusModes = createImageFocusModes({
 
 const toggleSection = (key: SectionKey) => {
   openSection.value = openSection.value === key ? null : key;
-};
-
-const isCustomBrandColor = (cell: BenefitsMosaicCell) =>
-  Boolean(customTokenCells.value[cell.id]) || !PRESET_TOKENS.has(cell.bgColorToken);
-
-const surfacePresetValue = (token: string) =>
-  PRESET_TOKENS.has(token) ? token : '__custom__';
-
-const onSurfacePresetChange = (cell: BenefitsMosaicCell, event: Event) => {
-  const value = (event.target as HTMLSelectElement | null)?.value || '';
-  if (value === '__custom__') {
-    customTokenCells.value[cell.id] = true;
-    if (PRESET_TOKENS.has(cell.bgColorToken)) {
-      cell.bgColorToken = '--ds-color-univ-management';
-    }
-    return;
-  }
-  customTokenCells.value[cell.id] = false;
-  cell.bgColorToken = value;
 };
 
 const resetCellImageExtras = (cell: BenefitsMosaicCell) => {

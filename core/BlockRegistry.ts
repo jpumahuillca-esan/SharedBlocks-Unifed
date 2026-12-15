@@ -21,6 +21,8 @@ import { DEFAULT_PROGRAM_TARGET_AUDIENCE } from '../components/block-beta/course
 import { DEFAULT_PROGRAM_DIPLOMAS } from '../components/block-beta/courses/program-diplomas/shared/types';
 import { DEFAULT_PROGRAM_INVESTMENT } from '../components/block-beta/courses/program-investment/shared/types';
 import { DEFAULT_BENEFITS_MOSAIC } from '../components/block-beta/courses/benefits-mosaic/shared/types';
+import { DEFAULT_PROGRAM_SKILL_UPS } from '../components/block-beta/courses/program-skill-ups/shared/types';
+import { DEFAULT_PROGRAM_ADMISSION } from '../components/block-beta/courses/program-admission/shared/types';
 import { DEFAULT_FACULTY_HIGHLIGHT_CARD } from '../components/block-beta/courses/faculty-highlight-card/shared/types';
 
 export const BLOCK_REGISTRY: Record<string, any> = {
@@ -398,6 +400,26 @@ export const BLOCK_REGISTRY: Record<string, any> = {
         isBoxed: true,
         component: defineAsyncComponent(() => import('../components/block-beta/courses/benefits-mosaic/Block.vue')),
         initialData: DEFAULT_BENEFITS_MOSAIC,
+    },
+
+    ProgramSkillUps: {
+        label: '⭐ Skill Ups y Beneficios (filas detalladas)',
+        icon: 'las la-star',
+        group: 'Programs',
+        beta: true,
+        isBoxed: true,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-skill-ups/Block.vue')),
+        initialData: DEFAULT_PROGRAM_SKILL_UPS,
+    },
+
+    ProgramAdmission: {
+        label: '📋 Admisión y Requisitos (filas)',
+        icon: 'las la-clipboard-check',
+        group: 'Programs',
+        beta: true,
+        isBoxed: false,
+        component: defineAsyncComponent(() => import('../components/block-beta/courses/program-admission/Block.vue')),
+        initialData: DEFAULT_PROGRAM_ADMISSION,
     },
 
     FacultyHighlightCard: {
@@ -982,6 +1004,7 @@ export const BLOCK_REGISTRY: Record<string, any> = {
         component: defineAsyncComponent(() => import('../components/block-beta/hero/sub-hero/Block.vue')),
         initialData: {
             eyebrow: 'ESAN UNIVERSITY',
+            showEyebrowDot: true,
             title: 'Explora nuestras 17 carreras universitarias',
             desc: '',
             image: '',
@@ -1510,6 +1533,7 @@ export const BLOCK_REGISTRY: Record<string, any> = {
             linkLabel: 'Ver más reconocimientos',
             linkUrl: '',
             backgroundColorToken: '--ds-color-univ-management',
+            mobileContrastOverlay: true,
             bottomText: '',
             awards: [
                 { id: 'awv2-1', image: '', imageAlt: '' },

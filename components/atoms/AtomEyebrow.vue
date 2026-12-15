@@ -23,14 +23,18 @@ const props = withDefaults(defineProps<{
   textColorToken?: string;
   /** Token institucional o valor CSS explícito para el punto (opcional) */
   dotColorToken?: string;
+  /** Muestra u oculta el punto cuadrado decorativo previo al antetítulo. */
+  showDot?: boolean;
 }>(), {
   variant: 'brand',
   as: 'span',
+  showDot: true,
 });
 
 const classes = computed(() => [
   'eyebrow',
   props.variant !== 'brand' ? `eyebrow--${props.variant}` : null,
+  !props.showDot ? 'eyebrow--no-dot' : null,
 ]);
 
 const styleObject = computed(() => {

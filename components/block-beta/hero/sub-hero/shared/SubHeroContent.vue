@@ -28,6 +28,7 @@
         >
           <AtomEyebrow
             variant="inverse"
+            :show-dot="showEyebrowDot"
             class="subhero__eyebrow"
           >
             {{ eyebrow }}
@@ -42,6 +43,7 @@
           v-else-if="eyebrow"
           v-bind="edit('eyebrow')"
           variant="inverse"
+          :show-dot="showEyebrowDot"
           class="subhero__eyebrow"
         >
           {{ eyebrow }}
@@ -100,11 +102,13 @@ withDefaults(
     logo?: string;
     logoAlt?: string;
     eyebrow: string;
+    showEyebrowDot?: boolean;
     eyebrowAsH1?: boolean;
     title: string;
     desc: string;
   }>(),
   {
+    showEyebrowDot: true,
     eyebrowAsH1: false
   }
 );
