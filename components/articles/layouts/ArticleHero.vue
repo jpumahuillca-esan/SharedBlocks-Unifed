@@ -31,7 +31,7 @@
                                  :src="formatImageUrl(authorAvatar)" 
                                  class="rounded-circle border border-2 border-white shadow-sm" 
                                  width="48" height="48" 
-                                 style="object-fit: cover;" alt="Autor">
+                                 style="object-fit: cover;" alt="Autor" loading="lazy" decoding="async">
                             <div class="text-start">
                                 <span class="fw-bold d-block fs-6">{{ authorName || 'Redacción' }}</span>
                                 <span class="text-light opacity-75 small">
@@ -88,6 +88,7 @@ import AtomText from '../../atoms/AtomText.vue';
 import AtomLink from '../../atoms/AtomLink.vue';
 import { computed } from 'vue';
 import { formatImageUrl } from '../../../helpers/url';
+import { addLazyLoadingToHtmlImages } from '../../../helpers/lazyHtmlImages';
 
 const props = defineProps({
     data: { type: Object, required: true }
@@ -101,7 +102,7 @@ const bodyData = computed(() => {
     return parsed || {};
 });
 
-const htmlContent = computed(() => bodyData.value.html || '');
+const htmlContent = computed(() => addLazyLoadingToHtmlImages(bodyData.value.html || ''));
 const authorName = computed(() => bodyData.value.author?.name || '');
 const authorAvatar = computed(() => bodyData.value.author?.avatar || '');
 const readTime = computed(() => bodyData.value.extra?.read_time || '');

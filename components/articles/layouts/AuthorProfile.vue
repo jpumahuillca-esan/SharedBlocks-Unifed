@@ -13,6 +13,7 @@
                 class="rounded-circle shadow-sm border border-2 border-light object-fit-cover"
                 width="160"
                 height="160"
+                decoding="async"
                 @error="(e: any) => e.target.src = 'https://ui-avatars.com/api/?background=0f6eb6&color=fff&name=' + encodeURIComponent(author.name || 'Autor')"
               />
             </div>
@@ -112,6 +113,8 @@
                 :alt="author.name || author.full_name"
                 class="img-fluid w-100 object-fit-cover"
                 style="max-height: 520px;"
+                loading="lazy"
+                decoding="async"
               />
               <div class="card-body bg-light p-3 text-center">
                 <span class="small text-muted fw-semibold">Autor y Columnista</span>

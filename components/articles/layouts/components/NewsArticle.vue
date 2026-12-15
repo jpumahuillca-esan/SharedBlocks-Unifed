@@ -7,22 +7,22 @@
             <div class="article__title-line" />
         </header> -->
         
-        <img class="article__cover" :src="coverImage" :alt="title" v-bind="edit('imageUrl2')">
+        <img class="article__cover" :src="coverImage" :alt="title" decoding="async" v-bind="edit('imageUrl2')">
 
         <div
           class="article__content"
           v-bind="edit('content_paragraph_1')"
-          v-html="introContent"
+          v-html="addLazyLoadingToHtmlImages(introContent)"
         />
 
         <div v-if="gallery && gallery.length > 0" class="article__gallery" v-bind="edit('gallery')">
-            <img v-for="(image, index) in gallery" :key="index" :src="image" alt="Gallery image">
+            <img v-for="(image, index) in gallery" :key="index" :src="image" alt="Gallery image" loading="lazy" decoding="async">
         </div>
 
         <div
           class="article__content"
           v-bind="edit('content_paragraph_2')"
-          v-html="bodyContent"
+          v-html="addLazyLoadingToHtmlImages(bodyContent)"
         />
 
         <section v-if="agreements && agreements.length > 0" class="article__agreements" v-bind="edit('agreements')">
@@ -54,7 +54,7 @@
             </div>
         </section>
 
-        <div class="article__content" v-bind="edit('richTextContent')" v-html="richTextContent"></div>
+        <div class="article__content" v-bind="edit('richTextContent')" v-html="addLazyLoadingToHtmlImages(richTextContent)"></div>
     </article>
 </template>
 
@@ -62,6 +62,7 @@
 import AtomHeading from '../../../atoms/AtomHeading.vue';
 import AtomText from '../../../atoms/AtomText.vue';
 import { useEditTarget } from '../../../../core/editFocus';
+import { addLazyLoadingToHtmlImages } from '../../../../helpers/lazyHtmlImages';
 
 /*
  * Marcas para el enfoque de campos del editor de noticias (core/editFocus.ts).

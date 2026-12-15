@@ -81,6 +81,8 @@
               :alt="card.logo.alt"
               :width="card.logo.width"
               :height="card.logo.height"
+              loading="lazy"
+              decoding="async"
             />
           </AtomHeading>
 

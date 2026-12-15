@@ -9,7 +9,7 @@
                     
                     <div class="d-flex align-items-center justify-content-center gap-3 mt-4 text-muted small">
                         <div v-if="authorName" class="d-flex align-items-center">
-                            <img v-if="authorAvatar" :src="formatImageUrl(authorAvatar)" class="rounded-circle me-2" width="30" height="30" style="object-fit: cover;">
+                            <img v-if="authorAvatar" :src="formatImageUrl(authorAvatar)" class="rounded-circle me-2" width="30" height="30" style="object-fit: cover;" loading="lazy" decoding="async">
                             <span class="fw-bold text-dark">{{ authorName }}</span>
                         </div>
                         <span>|</span>
@@ -19,7 +19,7 @@
                     </div>
                 </div>
 
-                <img v-if="data.featured_image_path" :src="formatImageUrl(data.featured_image_path)" class="img-fluid rounded-4 shadow-sm w-100 mb-5 object-fit-cover" style="max-height: 500px;" :alt="data.title">
+                <img v-if="data.featured_image_path" :src="formatImageUrl(data.featured_image_path)" class="img-fluid rounded-4 shadow-sm w-100 mb-5 object-fit-cover" style="max-height: 500px;" :alt="data.title" decoding="async">
 
                 <div class="article-content fs-5" style="line-height: 1.8;" v-html="htmlContent"></div>
                 
@@ -52,6 +52,7 @@ import AtomText from '../../atoms/AtomText.vue';
 import AtomLink from '../../atoms/AtomLink.vue';
 import { computed } from 'vue';
 import { formatImageUrl } from '../../../helpers/url';
+import { addLazyLoadingToHtmlImages } from '../../../helpers/lazyHtmlImages';
 
 const props = defineProps({
     data: { type: Object, required: true }
@@ -65,7 +66,7 @@ const bodyData = computed(() => {
     return parsed || {};
 });
 
-const htmlContent = computed(() => bodyData.value.html || '');
+const htmlContent = computed(() => addLazyLoadingToHtmlImages(bodyData.value.html || ''));
 const authorName = computed(() => bodyData.value.author?.name || '');
 const authorAvatar = computed(() => bodyData.value.author?.avatar || '');
 const readTime = computed(() => bodyData.value.extra?.read_time || '5 min');

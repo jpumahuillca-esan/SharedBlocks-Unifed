@@ -14,7 +14,6 @@ export const BRANDING_REGISTRY: Record<string, any> = {
         label: '🧭 Mega Menú Beta (ESAN)',
         icon: 'las la-bars',
         component: defineAsyncComponent(() => import('../components/branding/headers/mega_menu_beta/Block.vue')),
-        editor: defineAsyncComponent(() => import('../components/branding/headers/mega_menu_beta/Editor.vue')),
         initialData: {
             // Vacío: se usa el logo oficial de ESAN que trae la librería.
             logoUrl: '',
@@ -38,7 +37,6 @@ export const BRANDING_REGISTRY: Record<string, any> = {
         label: '🏁 Footer Versión 1 (ESAN)',
         icon: 'las la-shoe-prints',
         component: defineAsyncComponent(() => import('../components/branding/footer/footer_version_1/Block.vue')),
-        editor: defineAsyncComponent(() => import('../components/branding/footer/footer_version_1/Editor.vue')),
         initialData: {
             contacts: [
                 { id: 'fc-1', title: 'Sede principal:', text: 'Alonso de Molina 1652,\nMonterrico, Surco - Lima, Perú', url: '' },
@@ -125,7 +123,6 @@ export const BRANDING_REGISTRY: Record<string, any> = {
         label: '🔝 Topbar Versión 1 (ESAN)',
         icon: 'las la-grip-lines',
         component: defineAsyncComponent(() => import('../components/branding/topbar/topbar_version_1/Block.vue')),
-        editor: defineAsyncComponent(() => import('../components/branding/topbar/topbar_version_1/Editor.vue')),
         initialData: {
             brandLabel: 'Portal Académico',
             brandUrl: '',
@@ -165,5 +162,4 @@ export const BRANDING_REGISTRY: Record<string, any> = {
 };
 
 export const resolveBrandingComponent = (type: string) => BRANDING_REGISTRY[type]?.component || null;
-export const resolveBrandingEditor = (type: string) => BRANDING_REGISTRY[type]?.editor || null;
 export const getInitialBrandingData = (type: string) => JSON.parse(JSON.stringify(BRANDING_REGISTRY[type]?.initialData || {}))

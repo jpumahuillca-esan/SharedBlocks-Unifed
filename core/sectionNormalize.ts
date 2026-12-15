@@ -7,7 +7,7 @@
  * igual después de la migración, sin necesidad de reescribir los registros.
  */
 
-import { BLOCK_REGISTRY } from './BlockRegistry';
+import { BLOCK_REGISTRY } from './PublicBlockRegistry';
 import {
     DEFAULT_SECTION_SETTINGS,
     GRID_UNITS,

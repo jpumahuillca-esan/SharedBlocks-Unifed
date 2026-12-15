@@ -9,7 +9,7 @@
                     <AtomText v-if="data.excerpt" class="fs-4 text-muted border-start border-4 border-primary ps-3 mb-5">{{ data.excerpt }}</AtomText>
                     
                     <div class="d-flex align-items-center mb-5 pb-4 border-bottom">
-                        <img v-if="authorAvatar" :src="formatImageUrl(authorAvatar)" class="rounded-circle me-3 shadow-sm" width="50" height="50" style="object-fit: cover;">
+                        <img v-if="authorAvatar" :src="formatImageUrl(authorAvatar)" class="rounded-circle me-3 shadow-sm" width="50" height="50" style="object-fit: cover;" loading="lazy" decoding="async">
                         <div>
                             <span class="fw-bold text-dark d-block">{{ authorName || 'Redacción' }}</span>
                             <span class="text-muted small">{{ formatDate(data.start_date) }} · {{ readTime }}</span>
@@ -41,7 +41,7 @@
 
             <div class="col-lg-6 d-none d-lg-block position-relative">
                 <div class="position-sticky top-0 h-100 vh-100">
-                    <img v-if="data.featured_image_path" :src="formatImageUrl(data.featured_image_path)" class="w-100 h-100 object-fit-cover shadow-lg" :alt="data.title">
+                    <img v-if="data.featured_image_path" :src="formatImageUrl(data.featured_image_path)" class="w-100 h-100 object-fit-cover shadow-lg" :alt="data.title" decoding="async">
                 </div>
             </div>
         </div>
@@ -54,6 +54,7 @@ import AtomText from '../../atoms/AtomText.vue';
 import AtomLink from '../../atoms/AtomLink.vue';
 import { computed } from 'vue';
 import { formatImageUrl } from '../../../helpers/url';
+import { addLazyLoadingToHtmlImages } from '../../../helpers/lazyHtmlImages';
 
 const props = defineProps({
     data: { type: Object, required: true }
@@ -67,7 +68,7 @@ const bodyData = computed(() => {
     return parsed || {};
 });
 
-const htmlContent = computed(() => bodyData.value.html || '');
+const htmlContent = computed(() => addLazyLoadingToHtmlImages(bodyData.value.html || ''));
 const authorName = computed(() => bodyData.value.author?.name || '');
 const authorAvatar = computed(() => bodyData.value.author?.avatar || '');
 const readTime = computed(() => bodyData.value.extra?.read_time || '5 min');

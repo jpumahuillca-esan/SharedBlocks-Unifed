@@ -110,6 +110,7 @@
               :src="coverImage"
               :alt="article.title"
               class="img-fluid"
+              decoding="async"
               @error="handleCoverError"
             />
           </figure>
@@ -246,6 +247,7 @@ import { computed, ref, onMounted } from 'vue';
 import AtomLink from '../../atoms/AtomLink.vue';
 import PageSections from '../../layout/PageSections.vue';
 import { formatImageUrl } from '../../../helpers/url';
+import { addLazyLoadingToHtmlImages } from '../../../helpers/lazyHtmlImages';
 
 const props = defineProps<{
   pageData?: any;
@@ -385,6 +387,7 @@ const hasRealContent = computed(() => {
 
 const renderedHtmlContent = computed(() => {
   let b = article.value.body;
+  let html = '';
   if (!b) return '';
   if (typeof b === 'string') {
     let clean = b.trim();
@@ -397,14 +400,17 @@ const renderedHtmlContent = computed(() => {
     if (clean.startsWith('{')) {
       try {
         const parsed = JSON.parse(clean);
-        return [parsed.content_paragraph_1, parsed.content_paragraph_2, parsed.richTextContent].filter(Boolean).join('');
+        html = [parsed.content_paragraph_1, parsed.content_paragraph_2, parsed.richTextContent].filter(Boolean).join('');
       } catch {
-        return clean;
+        html = clean;
       }
+    } else {
+      html = clean;
     }
-    return clean;
+  } else {
+    html = [b.content_paragraph_1, b.content_paragraph_2, b.richTextContent, b.plainHtml].filter(Boolean).join('');
   }
-  return [b.content_paragraph_1, b.content_paragraph_2, b.richTextContent, b.plainHtml].filter(Boolean).join('');
+  return addLazyLoadingToHtmlImages(html);
 });
 
 // Artículos para el Sidebar

@@ -1,14 +1,8 @@
 /* =======================================
    INTER (ARCIS Design System — webunificada)
-   Requerida por --ds-font-family-base. No se auto-hospeda todavía
-   (webunificada tampoco trae los archivos locales, los sirve
-   vía Google Fonts) — se mantiene el mismo import CDN que usa
-   webunificada/ui-kit/assets/css/main.css para no divergir.
-   Bricolage Grotesque se deja auto-hospedada abajo porque ya
-   existía localmente en este proyecto.
+   Cargada desde <head> vía <link rel="stylesheet"> en public-site/nuxt.config.ts
+   y front/index.html para evitar @import bloqueante dentro del CSS principal.
 ======================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* =======================================
    BRICOLAGE

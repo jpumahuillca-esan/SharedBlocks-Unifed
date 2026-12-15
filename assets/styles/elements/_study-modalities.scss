@@ -56,9 +56,11 @@
   .study-modalities__bg-texture {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     border-radius: 16px 0 16px 0;
-    background-size: cover;
-    background-position: center;
     pointer-events: none;
     z-index: 0;
   }

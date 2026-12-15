@@ -6,15 +6,16 @@
       v-bind="edit('panelColorToken')"
     >
       <!-- Optional subtle background image texture inside the rounded box -->
-      <span
+      <img
         v-if="dataNormalized.backgroundImage"
         class="study-modalities__bg-texture"
-        :style="{
-          backgroundImage: `url(${dataNormalized.backgroundImage})`,
-          opacity: dataNormalized.backgroundOverlayOpacity / 100,
-        }"
+        :src="dataNormalized.backgroundImage"
+        :style="{ opacity: dataNormalized.backgroundOverlayOpacity / 100 }"
+        alt=""
+        loading="lazy"
+        decoding="async"
         aria-hidden="true"
-      ></span>
+      />
 
       <div class="study-modalities__content">
         <AtomHeading

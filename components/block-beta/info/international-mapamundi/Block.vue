@@ -57,6 +57,8 @@
               alt="ESAN University"
               width="142"
               height="40"
+              loading="lazy"
+              decoding="async"
             />
           </AtomHeading>
 

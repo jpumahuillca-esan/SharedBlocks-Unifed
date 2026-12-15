@@ -83,7 +83,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { resolveBlock } from '../../core/BlockRegistry';
+import { resolvePublicBlock } from '../../core/PublicBlockRegistry';
 import { normalizeToSections, resolveBlockAnchorId } from '../../core/sectionNormalize';
 import {
   hasFloatingColumn,
@@ -107,9 +107,13 @@ const props = withDefaults(
     content: unknown;
     /** Mostrar un aviso cuando un bloque no existe en el registro. */
     showUnknown?: boolean;
+    /** Resolvedor opcional de bloques (usado en vista previa del editor para pre_elements). */
+    resolver?: (type: string) => any;
   }>(),
   { showUnknown: false },
 );
+
+const resolveBlock = (type: string) => props.resolver?.(type) ?? resolvePublicBlock(type);
 
 const sections = computed<SectionItem[]>(() => normalizeToSections(props.content));
 
